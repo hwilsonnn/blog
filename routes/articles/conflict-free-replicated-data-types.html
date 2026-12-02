@@ -1,0 +1,405 @@
+<nav><a href="/"><img src="/assets/home.gif" alt="Back to home" width="48" /></a></nav>
+<section class="article" data-title="Conflict Free Replicated Data Types (CRDTs) — hwilson.dev" data-description="A wild and conceptual article about data conflict resolution">
+  <div class="page-box">
+    <p class="back-link"><a href="/articles/">&laquo; Back to Articles</a></p>
+    <h1>Conflict Free Replicated Data Types (CRDTs)</h1>
+    <div class="meta">
+      Posted <time datetime="2025-08-25">25 Aug 2025</time>
+      <span class="tags"><span>knowledge share</span></span>
+    </div>
+    
+    <div class="article-body"><h1 id="contextualise">Contextualise</h1>
+<ul>
+<li>This is a long term, what is the thing that it is trying to solve?</li>
+<li>A lot of apps these days allow for multiple users to work on the same thing at the same time, collaborative tools like
+<ul>
+<li>Google docs</li>
+<li>Figma</li>
+<li>Excalidraw</li>
+</ul>
+</li>
+<li>For each of these tools, what the user is viewing to them is the source of truth
+<ul>
+<li>What happens if your action impacts what another user is doing (and vice versa)?
+<ul>
+<li>It becomes very easy for one user's data to diverge from another</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>We need to be able to sync changes between user systems in a deterministic way such that everyone's changes line up without the intervention of a server</li>
+</ul>
+<h1 id="introducing-crdts">Introducing CRDTs</h1>
+<ul>
+<li>To handle the resolution of changes for multiple users, we use implementations of Conflict-Free Replicated Data Types (CRDTs)</li>
+<li>Unlike database replication, CRDTs allows for user's systems to diverge given the guarantee that everyone's system will eventually align.
+<ul>
+<li>This approach of replication is called 'Optimistic replication', and the goal of alignment is called 'Eventual consistency'</li>
+</ul>
+</li>
+<li>This also means that user's systems may update at different rates to their peers, eventual consistency is achieved when all of the user's have completed all pending updates</li>
+<li>Updates may occur in different orders for different users too, for example your change might be made after another's, but you might already be behind another user's changes</li>
+<li>The important point is that users can independently update their own information without needing to coordinate with other users</li>
+<li>I'll use the terms: users, peers, and replicas. For all intents and purposes, these are the same things when talking about CRDTs</li>
+</ul>
+<h1 id="the-approaches">The Approaches</h1>
+<ul>
+<li>There are two types of CRDTs, state-based and operation-based</li>
+</ul>
+<h1 id="state-based-cvrdts">State-Based (CvRDTs)</h1>
+<ul>
+<li>Also known as as Convergent Replicated Data Types (CvRDTs)</li>
+<li>This approach defines two types:
+<ul>
+<li>A local state</li>
+<li>A record of all actions occurring on the state</li>
+</ul>
+</li>
+<li>It also defines three functions
+<ul>
+<li>Something to create the initial state</li>
+<li>A function to merge states
+<ul>
+<li>The merge function is particularly important because it must be
+<ul>
+<li>Commutative - Ordering of items shouldn't matter <code>merge(a, b) == merge(b, a)</code></li>
+<li>Associative - Grouping of items shouldn't matter <code>merge(a, merge(b, c)) == merge(merge(a, b), c)</code></li>
+<li>Idempotent - Applying the exact same state update multiple times shouldn't result in any changes outside the original <code>merge(a, a) == a</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>A function to update the state</li>
+</ul>
+</li>
+<li>How it works is:
+<ul>
+<li>Send full state to other users (replicas) on update</li>
+<li>Upon receiving state, merge it with the local state
+<ul>
+<li>Merging means to join the states in a way that the outcome is the smallest relevant data required to represent the sets
+<ul>
+<li>This can be represented as a semilattice</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Update the state with the merged data (semilattice)
+<ul>
+<li>Updates are one way only, you can only gain information, you can't forget information (i.e., function must be monotone)</li>
+<li>States only grow, they never shrink</li>
+<li>Being monotonic helps ensure our state is idempotent and that we are leading to eventual consistency</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>There is also another implementation of CvRDTs called 'Delta state CRDTs', which only send the recent changes, rather than the entire state
+<ul>
+<li>e.g., the operations <code>add(1)</code> and <code>add(1)</code> can be compressed to <code>add(2)</code></li>
+</ul>
+</li>
+</ul>
+<h1 id="operation-based-cmrdts">Operation-based (CmRDTs)</h1>
+<ul>
+<li>Also known as Commutative Replicated Data Types (cmRDTs)</li>
+<li>These CRDTs do not have a merge function!</li>
+<li>Instead of telling other users about the new state, you tell them about the updates that need to be made
+<ul>
+<li>The update functions still need to be commutative and associative</li>
+<li>The update function doesn't need to be idempotent, we just expect that the update function isn't sent multiple times</li>
+<li>The updates sent out also need to be sent out in the order that the state was changed (you can't send out an later change before an earlier change)</li>
+</ul>
+</li>
+<li>It's also possible to delay the sharing of operations, allowing the operations to be compressed (though this may depend on how up to date the state may need to be)</li>
+</ul>
+<h1 id="cvrdt-vs-cmrdt">CvRDT vs CmRDT</h1>
+<ul>
+<li>Both approaches have the same goal of eventual consistency, so the outcome should look the same, but there are some considerations for one approach over another:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CvRDT</th>
+<th>CmRDT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implementation</td>
+<td>Simple</td>
+<td>Complex</td>
+</tr>
+<tr>
+<td>Required bandwidth</td>
+<td>Shares entire state (but can be made more efficient by implementing as a Delta CRDT)</td>
+<td>Tells others how to update state</td>
+</tr>
+<tr>
+<td>Guarantees</td>
+<td>Each user knows how to merge state in a communicative, associative, and idempotent fashion</td>
+<td>Each user is responsible for sending the right information, not duplicating instructions</td>
+</tr>
+</tbody>
+</table>
+<h1 id="just-to-reset">Just to reset</h1>
+<ul>
+<li>CRDTs have an initial set, this user pulls in another peer's state data or update function, and merges it with its own state
+<ul>
+<li>There are principles that this merge needs to adhere to in order to be considered a CRDT (commutative, associative, idempotent)</li>
+<li>The way the merge function works is up to the implementation to decide (which we will get into)</li>
+</ul>
+</li>
+<li>Whilst I gave an example that CRDTs solve problems faced by collaborative tools, this isn't really true as in its purest form CRDTs solve problems for decentralised peer to peer networking, where nodes tell others about their updates without an intermediary server.
+<ul>
+<li>The updates then spread across the entire network of peers in an approach known as 'gossip protocol'.</li>
+</ul>
+</li>
+<li>A lot of mathematical set theory exists to ensure a deterministic outcome between peers for eventual consistency</li>
+</ul>
+<h1 id="a-basic-crdt-interface">A basic CRDT interface</h1>
+<ul>
+<li>For a simple and practical example of CmRDT consider the following counter interface:</li>
+</ul>
+<pre><code class="language-typescript">interface Counter {
+  value: number
+  increment: () =&gt; void
+  decrement: () =&gt; void
+}
+</code></pre>
+<ul>
+<li>
+<p>If PeerA and PeerB start at <code>value: 5</code>. Locally the following actions are done:</p>
+<ul>
+<li>PeerA: <code>increment</code>, <code>increment</code>, <code>decrement</code> - resulting value is <code>6</code></li>
+<li>PeerB: <code>decrement</code>, <code>decrement</code> - resulting value is <code>3</code></li>
+</ul>
+</li>
+<li>
+<p>Then both peers receive the update functions made by the other peer</p>
+<ul>
+<li>PeerA: <code>decrement</code>, <code>decrement</code> - resulting value is <code>4</code></li>
+<li>PeerB: <code>increment</code>, <code>increment</code>, <code>decrement</code> - resulting value is <code>4</code></li>
+</ul>
+</li>
+<li>
+<p>Both peers converge to the same value</p>
+</li>
+<li>
+<p>This is a simplified model though, there are a couple of standards that operation-based CRDTs typically implement, such as a 'generator' function that creates an 'operation' that will be sent to other peers to be consumed</p>
+<ul>
+<li>This operation will then be consumed by an 'effector' function to update one's own state</li>
+</ul>
+</li>
+<li>
+<p>If however we consider a simple CvRDT interface</p>
+</li>
+</ul>
+<pre><code class="language-typescript">interface CRDT&lt;T, S&gt; {
+  value: T
+  state: S
+  merge(state: S): void
+}
+</code></pre>
+<ul>
+<li>Where
+<ul>
+<li><code>value</code> is the actual contents of the program that the user is directly interacting with</li>
+<li><code>state</code> is a representation of <code>value</code> that is digestible and serializable for other users, it may also contain metadata</li>
+<li><code>merge</code> the function that takes some other state and merges it with the owned state</li>
+</ul>
+</li>
+<li>Suppose the <code>value</code> is a string, initially it is <code>&quot;hello&quot;</code> in PeerA and PeerB, what happens when PeerA updates it to <code>&quot;hello, world&quot;</code> but PeerB updates it to <code>&quot;goodbye&quot;</code>, how do you merge that?</li>
+</ul>
+<h1 id="common-crdt-approaches">Common CRDT approaches</h1>
+<ul>
+<li>Concurrency is a big concern with CRDTs, because if we receive two actions at the same time that conflict with one another (or with out own state), then which one should be favoured?</li>
+<li>In the case of simple CRDTs such as the counter example, it doesn't matter because those actions can resolve without conflict</li>
+<li>For cases which are more complex like the example with strings provided before, we need to get into the weeds a bit more and build resolution approaches that factor in time.
+<ul>
+<li>Remove-Wins
+<ul>
+<li>If an operation occurs at the same timestamp, then the remove action wins</li>
+<li>Used with sets</li>
+<li>Remember though, CRDTs must be monotonic, they have to keep the same level of information or gain information, you cannot lose information. This means that we usually reset the 'removed value' and set it as a &quot;tombstone&quot;.</li>
+</ul>
+</li>
+<li>Add-Wins
+<ul>
+<li>If an operation occurs at the same timestamp, then the add action wins</li>
+<li>Used with sets</li>
+</ul>
+</li>
+<li>Observed Remove
+<ul>
+<li>If you are told to remove something that you know about, then you remove it. Otherwise the information isn't relevant</li>
+<li>Used with sets</li>
+</ul>
+</li>
+<li>Last Write Wins
+<ul>
+<li>Probably the simplest approach that doesn't relate to sets. If an operation is received which was made after yours, then you take that as the source of truth. Otherwise disregard.</li>
+<li>If the times are the same, then the implementation would need to dictate whether removal or adding wins</li>
+</ul>
+</li>
+<li>First Writer Wins
+<ul>
+<li>Opposite of Last Write Wins</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>For most cases happens-before will be the main factor
+<ul>
+<li>If an update event happens before another update event then the one that happened first should be given the priority, this means a lot of the above approaches are generally unused</li>
+<li>This can also be resolved via 'casual ordering', if A happens before B, then we expect A to have happened before B</li>
+</ul>
+</li>
+</ul>
+<h1 id="aside-clocks">(Aside) Clocks</h1>
+<ul>
+<li>Timestamps are a surprisingly tricky to deal with when it comes to distributed systems
+<ul>
+<li>Localised time isn't appropriate as you want all replicas to have a standardised format</li>
+<li>System time for each of the replicas isn't appropriate as there may be very slight inconsistencies between the system time for each replica</li>
+</ul>
+</li>
+<li>What you may want is a 'Totally Ordered Clock', what this means is there is a single source of truth that all distributed systems use for their time source
+<ul>
+<li>However due to how precise this is, it may obscure some concurrency that could be experienced using other approaches</li>
+</ul>
+</li>
+<li>From what I can see, 'Vector clocks' are the common approach in distributed systems because information updates can be distributed easier from system to system based by relying more on casual ordering</li>
+<li>I won't be taking questions about clocks...
+<ul>
+<li>I didn't have the time to look into it, there is a whole world out there...</li>
+</ul>
+</li>
+</ul>
+<h1 id="more-complex-crdt-approaches-like-text-editing">More Complex CRDT approaches (like text editing)</h1>
+<ul>
+<li>As mentioned with the previous CRDT approaches, these are quite simple add and delete operations with very rigid and organised data</li>
+<li>It gets a bit confusing and complex as the resolution approaches differ quite a bit based on the data model that you are using.
+<ul>
+<li>CRDTs have a heavy foundation in set theory, which can be difficult to translate to more fluid types like strings</li>
+</ul>
+</li>
+<li>For example, how do you ensure that changes to a string is commutative? (ordering of changes does matter when interacting with strings!)</li>
+<li>This introduces the concept of Sequence CRDTs
+<ul>
+<li>Used for more complex cases like text/document editing which is more free form</li>
+<li>This is still a pretty new field though, it requires a bit more research and it's likely it'll become the norm moving forward</li>
+</ul>
+</li>
+<li>An alternative to this is another concept called Operational Transform which is a bit older but has its roots in things like Google Docs.
+<ul>
+<li>But ordering of operations is very important, it is not commutative. Which means that it relies on a server running and/or consensus algorithm to consume changes and ensure that they are ordered before acted upon</li>
+</ul>
+</li>
+</ul>
+<h1 id="example-last-write-wins-code-cvrdt">Example Last Write Wins code (CvRDT)</h1>
+<pre><code class="language-typescript">class LWWRegister&lt;T&gt; {
+  readonly id: string
+  state: [peer: string, timestamp: number, value: T]
+
+  get value() {
+    return this.state[2]
+  }
+
+  constructor(id: string, state: [string, number, T]) {
+    this.id = id
+    this.state = state
+  }
+
+  set(value: T) {
+    // set the peer ID to the local ID, increment the local timestamp by 1 and set the value
+    this.state = [this.id, this.state[1] + 1, value]
+  }
+
+  merge(state: [peer: string, timestamp: number, value: T]) {
+    const [remotePeer, remoteTimestamp] = state
+    const [localPeer, localTimestamp] = this.state
+
+    // if the local timestamp is greater than the remote timestamp, discard the incoming value
+    if (localTimestamp &gt; remoteTimestamp) return
+
+    // if the timestamps are the same but the local peer ID is greater than the remote peer ID, discard the incoming value
+    if (localTimestamp === remoteTimestamp &amp;&amp; localPeer &gt; remotePeer) return
+
+    // otherwise, overwrite the local state with the remote state
+    this.state = state
+  }
+}
+</code></pre>
+<blockquote>
+<p>Sourced from <a href="https://jakelazaroff.com/words/an-interactive-intro-to-crdts">https://jakelazaroff.com/words/an-interactive-intro-to-crdts</a></p>
+</blockquote>
+<ul>
+<li>This only houses one piece of data, but the way that CRDTs scale is that you fundamentally just join simple CRDTs into mode complex ones. In this case we have one state, if we added a map then that allows us to have a multitude of states but the concept stays pretty much the same.</li>
+</ul>
+<h1 id="why-use-crdts">Why use CRDTs</h1>
+<ul>
+<li>They allow for availability when facing communication/network disruptions, the replica can act independent from its peers if need be</li>
+<li>Changes can be applied asynchronously, which gives the illusion of low latency</li>
+<li>CRDTs are built with guarantees/assurances that eventual consistency will be achieved
+<ul>
+<li>And it is able to do this without an enforcing server</li>
+</ul>
+</li>
+</ul>
+<h1 id="limitations-of-crdts">Limitations of CRDTs</h1>
+<ul>
+<li>They need to store a lot of metadata, typically about their own state and about its peers, whilst also generating an amount of metadata in the operation / state to be sent to other replicas</li>
+<li>It is difficult to undo actions (such as a system failing or an incorrect message or operation being sent). Doing so requires almost double the amount of implementation because you now need to support the negation of an operation</li>
+<li>There are potential security concerns as the action of one replica affects all other replicas. If you also want to encrypt the shared state/operations, this reduces the bandwidth and performance of merging and updating due to the additional encryption and decryption steps required (this is a particular issue for CvRDTs who share states).</li>
+<li>CRDTs are quite a new concept (originally devised in <a href="https://pages.lip6.fr/Marc.Shapiro/papers/RR-7687.pdf">2011</a>), so there is still ongoing work to devise the best approaches for ensuring system correctness, at the moment the onus is on the implementors</li>
+</ul>
+<h1 id="conclusion">Conclusion</h1>
+<ul>
+<li>CRDTs are &quot;eventually consistent systems [that] allows us to sacrifice consistency for availability without having the state of different machines diverge irreparably.&quot;
+<ul>
+<li>From <a href="https://www.scattered-thoughts.net/writing/causal-ordering/">https://www.scattered-thoughts.net/writing/causal-ordering/</a></li>
+</ul>
+</li>
+<li>Though they were originally designed to work with decentralised peer to peer networks like databases, there are already tools that are making CRDTs more accessible to everyday developers, and I'm sure there will be more to come as the field of Sequence CRDTs advances.</li>
+</ul>
+<h1 id="glossary">Glossary</h1>
+<ul>
+<li>Eventual Consistency - All nodes in a distributed system are guaranteed to align given enough time</li>
+<li>Commutative - Ordering of items shouldn't matter</li>
+<li>Associative - Grouping of items shouldn't matter</li>
+<li>Idempotent - Applying the exact same state update multiple times shouldn't result in any changes outside the original</li>
+<li>Lattice - A partially ordered set</li>
+<li>Semilattice - A partially ordered set that is combination/join of two or more sets, which contains the minimum necessary information (based on the join function) of the joint sets.</li>
+<li>Monotone Semilattices - States can only persist or grow with information, never decrease or lose information</li>
+<li>CvRDTs - Convergent Replicated Data Types</li>
+<li>CmRDTs - Commutative Replicated Data Types</li>
+<li>Gossip Protocol - The communication from peers to peers to ensure that data is eventually shared to all peers in a network. Also known as Epidemic Protocol due to the metaphorical nature of how information is spread across the network.</li>
+<li>Generator - A function created in an operation-based CRDT that is sent to other peers to tell them how to update their state</li>
+<li>Effector - A function in operation-based CRDTs that consumes and applies incoming operations</li>
+<li>Casual Ordering - If A happens before B, then we expect A to have happened before B (at a high level)</li>
+<li>Monotonic - Updates are one way only, you can only gain information, you can't forget information</li>
+<li>Tombstone - Used to indicate that a value has been 'removed'</li>
+</ul>
+<h1 id="bibliography">Bibliography</h1>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type">https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Optimistic_replication">https://en.wikipedia.org/wiki/Optimistic_replication</a></li>
+<li>Chat-gpt</li>
+<li><a href="https://en.wikipedia.org/wiki/Gossip_protocol">https://en.wikipedia.org/wiki/Gossip_protocol</a></li>
+<li><a href="https://jakelazaroff.com/words/an-interactive-intro-to-crdts">https://jakelazaroff.com/words/an-interactive-intro-to-crdts</a></li>
+<li><a href="https://crdt.tech/">https://crdt.tech/</a></li>
+<li><a href="https://arxiv.org/pdf/1805.06358">https://arxiv.org/pdf/1805.06358</a></li>
+<li><a href="https://www.scattered-thoughts.net/writing/causal-ordering/">https://www.scattered-thoughts.net/writing/causal-ordering/</a></li>
+<li><a href="https://pages.lip6.fr/Marc.Shapiro/papers/RR-7687.pdf">https://pages.lip6.fr/Marc.Shapiro/papers/RR-7687.pdf</a></li>
+<li><a href="https://www.cs.princeton.edu/courses/archive/fall22/cos418/docs/L6-vc.pdf">https://www.cs.princeton.edu/courses/archive/fall22/cos418/docs/L6-vc.pdf</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Vector_clock">https://en.wikipedia.org/wiki/Vector_clock</a></li>
+<li><a href="https://www.youtube.com/watch?v=gZP2VUmH05A">https://www.youtube.com/watch?v=gZP2VUmH05A</a></li>
+<li><a href="https://www.youtube.com/watch?v=xR7-H1EMDJc">https://www.youtube.com/watch?v=xR7-H1EMDJc</a></li>
+<li><a href="https://medium.com/coinmonks/operational-transformations-as-an-algorithm-for-automatic-conflict-resolution-3bf8920ea447">https://medium.com/coinmonks/operational-transformations-as-an-algorithm-for-automatic-conflict-resolution-3bf8920ea447</a></li>
+<li><a href="https://www.youtube.com/watch?v=uOKrTc3Q0D0">https://www.youtube.com/watch?v=uOKrTc3Q0D0</a></li>
+<li><a href="https://redis.io/blog/diving-into-crdts/">https://redis.io/blog/diving-into-crdts/</a></li>
+</ul>
+</div>
+  </div>
+</section>

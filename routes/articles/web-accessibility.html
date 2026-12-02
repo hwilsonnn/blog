@@ -1,0 +1,508 @@
+<nav><a href="/"><img src="/assets/home.gif" alt="Back to home" width="48" /></a></nav>
+<section class="article" data-title="Web Accessibility — hwilson.dev" data-description="What is web accessiblity and how do we build accessibility into what we do">
+  <div class="page-box">
+    <p class="back-link"><a href="/articles/">&laquo; Back to Articles</a></p>
+    <h1>Web Accessibility</h1>
+    <div class="meta">
+      Posted <time datetime="2025-01-21">21 Jan 2025</time>
+      <span class="tags"><span>knowledge share</span><span>javascript</span></span>
+    </div>
+    
+    <div class="article-body"><h2 id="intro-to-accessibility">Intro to accessibility</h2>
+<ul>
+<li>
+<p>Empty colourblind test</p>
+<ul>
+<li>
+<p>Can anyone tell me what this says?</p>
+</li>
+<li>
+<p>No -&gt; Now imagine that this was a website element that contained some important information, you wouldn't even know it was there.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Web Accessibility is all about lowering the barrier of entry for everyone to be able to perceive, understand, navigate, interact, and contribute to the Web.</p>
+</li>
+<li>
+<p>Web Accessibility standards are mainly driven by the World Wide Web Consortium (W3C).</p>
+<ul>
+<li>This is the organization that develops standards and guidelines for the web, in areas such as:
+<ul>
+<li>
+<p>Accessibility</p>
+</li>
+<li>
+<p>Internationalisation</p>
+</li>
+<li>
+<p>Privacy</p>
+</li>
+<li>
+<p>Security</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>You will also see Accessibility referenced as A11y - this is called a numerical contraction numeronym btw</p>
+</li>
+</ul>
+<h3 id="who-are-we-trying-to-support">Who are we trying to support</h3>
+<ul>
+<li>
+<p>People with disabilities is typically the main driver for Web Accessibility, disabilities such as: auditory, cognitive, neurological, physical, speech, visual.</p>
+</li>
+<li>
+<p>But we also need to consider non-disability-based causes that may hinder access to the web, such as:</p>
+<ul>
+<li>
+<p>People using devices other than computers: phones, TVs, smart watches, fridges</p>
+</li>
+<li>
+<p>Temporarily disabled people: broken body parts, temporary blindness</p>
+</li>
+<li>
+<p>Environmental limitations: too sunny, too loud</p>
+</li>
+<li>
+<p>People with slow internet or old hardware</p>
+</li>
+</ul>
+</li>
+<li>
+<p>The United Nations's (UN) Convention on the Rights of Persons with Disabilities (CRPD) also defines access to information and communication technologies (i.e., the Web) a human right, so you don't want to be tried for denying human rights...</p>
+</li>
+</ul>
+<h2 id="the-standards">The standards</h2>
+<h3 id="how-are-standards-defined">How are standards defined?</h3>
+<ul>
+<li>
+<p>The W3C's Web Accessibility Initiative (WAI) creates everything that you would need to know about Web Accessibility</p>
+<ul>
+<li>
+<p>Tech specifications</p>
+</li>
+<li>
+<p>Guidelines</p>
+</li>
+<li>
+<p>Techniques</p>
+</li>
+<li>
+<p>Etc</p>
+</li>
+</ul>
+</li>
+<li>
+<p>From all of this content that WAI creates, Web Content Accessibility Guideline (WCAG) standards are created</p>
+<ul>
+<li>These WCAG standards can be accredited with ISO (International Organization for Standardization) standards</li>
+</ul>
+</li>
+</ul>
+<h3 id="wcag-standards">WCAG Standards</h3>
+<ul>
+<li>
+<p>There are a couple of versions of the WCAG standards, the ones you'll usually see are versions 2.0, 2.1, and the latest version 2.2 which was published in late 2023.</p>
+<ul>
+<li>First version of WCAG 2.0 was published in 2008</li>
+</ul>
+</li>
+<li>
+<p>WCAG 2.2 is the recommended standard and one that we should look to follow.</p>
+<ul>
+<li>However in order to adhere to the standards of 2.2, we first must adhere to 2.0 and 2.1</li>
+</ul>
+</li>
+<li>
+<p>These standards are broken up into a couple of sections</p>
+<ul>
+<li>
+<p>Perceivable - Presentable information and components that users can see</p>
+</li>
+<li>
+<p>Operable - How users interact with components and navigate the site</p>
+</li>
+<li>
+<p>Understandable - That the content on the page makes sense and that it works as expected</p>
+</li>
+<li>
+<p>Robust - The site functions on a broad range of devices and user agents</p>
+</li>
+<li>
+<p>Conformance - What is necessary to conform to certain level of the guidelines</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="conformance-metrics">Conformance metrics</h4>
+<ul>
+<li>
+<p>Each criterion in the standard guide has a conformance metric applied to it</p>
+</li>
+<li>
+<p>The conformance levels are</p>
+<ul>
+<li>
+<p>A minimal conformance</p>
+<ul>
+<li>For example, use of alternative text for non-text content</li>
+</ul>
+</li>
+<li>
+<p>AA Mid level</p>
+<ul>
+<li>For example, input error suggestion, or consistent navigation, or keyboard navigation</li>
+</ul>
+</li>
+<li>
+<p>AAA everything</p>
+<ul>
+<li>Focus appearance constraints (contrast, visibility). Mainly just clarity of content</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Sites typically only strive for AA conformance, as it can be pretty difficult to achieve AAA conformance.</p>
+</li>
+</ul>
+<h2 id="how-do-we-build-accessibility-into-what-we-do">How do we build accessibility into what we do</h2>
+<ul>
+<li>
+<p>I see a couple of things that we need to consider accessibility for in what we do:</p>
+<ul>
+<li>
+<p>Component accessibility</p>
+<ul>
+<li>
+<p>Styles</p>
+<ul>
+<li>
+<p>colours - try and ensure there is enough colour contrast</p>
+</li>
+<li>
+<p>font stuff - line height, paragraph spacing, letter spacing, and word spacing should be proportional to the font size</p>
+</li>
+<li>
+<p>sizes - interactive components should be at least 44px by 44px</p>
+</li>
+<li>
+<p>focus states - how to make the focus contrast high enough regardless of the element background</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Roles</p>
+</li>
+<li>
+<p>ARIA attributes</p>
+</li>
+<li>
+<p>Examples: buttons, inputs, accordions, text blocks, etc</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Page Structure</p>
+<ul>
+<li>
+<p>Layout</p>
+<ul>
+<li>
+<p>Page structure makes sense</p>
+</li>
+<li>
+<p>Heading ordering are consistent</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Navigation</p>
+<ul>
+<li>
+<p>Whether you can navigate with a keyboard</p>
+</li>
+<li>
+<p>Navigating between pages is easy in general</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Performance</p>
+<ul>
+<li>
+<p>Is our page performant?</p>
+</li>
+<li>
+<p>What is necessary in order to interact with our page?</p>
+</li>
+<li>
+<p>How to we minimise client-side compute? How do we use the ensure that we only load what we need in order to get the site to function.</p>
+</li>
+<li>
+<p>A lot of these questions can help with SSR, code splitting, preload strategies, lazy loading, etc.</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Accessibility is pretty much in everything that we do, add it to your developer mindset similar to how security and performance should be at the forefront of your mind as you develop.</p>
+</li>
+</ul>
+<h2 id="how-we-test-validate-it">How we test + validate it</h2>
+<ul>
+<li>
+<p><a href="https://testing-library.com/docs/dom-testing-library/api-accessibility/">Vue Testing Library</a></p>
+<ul>
+<li>
+<p>Build accessibility into unit tests by getting elements via accessibility-based attributes (roles)</p>
+</li>
+<li>
+<p>Also has functions to validate for element accessibility</p>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="https://storybook.js.org/docs/writing-tests/accessibility-testing">Storybooks</a></p>
+<ul>
+<li>A tool to build a visual representation of an implemented component library, addons to test component accessibility</li>
+</ul>
+</li>
+<li>
+<p><a href="https://playwright.dev/docs/accessibility-testing">Playwright</a></p>
+<ul>
+<li>Scan page for accessibility violations</li>
+</ul>
+</li>
+<li>
+<p><a href="https://www.deque.com/axe/">Deque's 'Axe' offering</a></p>
+<ul>
+<li>
+<p>DevTools - automated testing, linting, pipeline integrations</p>
+</li>
+<li>
+<p>Auditor - manual auditing</p>
+</li>
+<li>
+<p>Monitor - reports based on webpage scanning</p>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="https://developer.chrome.com/docs/lighthouse/accessibility/scoring">Lighthouse</a></p>
+<ul>
+<li>
+<p>Baked into chrome devtools</p>
+</li>
+<li>
+<p>Scans page and gives you a score based on specific accessibility checks</p>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="https://www.accessibility.org.au/services/auditing/">Audits</a></p>
+<ul>
+<li>
+<p>Probably the most thorough way to validate how accessible a system is can be through an audit (similar to a pen testing audit).</p>
+</li>
+<li>
+<p>The Centre for Accessibility Australia offer a couple of auditing offers to see the level of accessibility a system is at against the WCAG standards (<a href="https://www.accessibility.org.au/services/auditing/">https://www.accessibility.org.au/services/auditing/</a>).</p>
+</li>
+<li>
+<p>Manual testing is the best approach, because people would be able to deduce intentions, so if something isn't implemented then it is called out (rather than automated testing not knowing intentions if something is implemented way off)</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="how-i-personally-go-about-trying-to-include-accessibility">How I personally go about trying to include accessibility</h2>
+<ul>
+<li>
+<p>If I am building a component</p>
+<ul>
+<li>
+<p>I go to <a href="https://www.w3.org/WAI/ARIA/apg/patterns/">W3C WAI ARIA APG Patterns</a> to see W3C's recommendation in building common components</p>
+</li>
+<li>
+<p>Google the component I am building + ' accessibility' and take a look at results for guidelines of that component</p>
+</li>
+<li>
+<p>Take a look at the mdn doc to see if there is anything</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Generally, if you want to build something, then it's likely it has been done before and that there are some Accessibility guidelines to help with what you want to do.</p>
+<ul>
+<li>For example, the <a href="https://m3.material.io/">Material Design</a> docs.</li>
+</ul>
+</li>
+<li>
+<p>You can also ask the designers about accessibility too if you are unsure.</p>
+</li>
+</ul>
+<h2 id="recommendations">Recommendations</h2>
+<ul>
+<li>
+<p>Don't add attributes to element you 'think' will improve accessibility, you have to <strong>know</strong></p>
+<ul>
+<li>
+<p>Incorrectly applied or redundant accessibility attributes can actually be more misleading and confusing</p>
+</li>
+<li>
+<p>For example, don't mis-use ARIA (Accessible Rich Internet Applications) tags</p>
+<ul>
+<li>
+<p>ARIA controls the rending of non-visual experiences, primarily used for screen readers.</p>
+</li>
+<li>
+<p>Incorrect ARIA = misrepresented visual experience</p>
+</li>
+<li>
+<p>Just don't misuse accessibility tags</p>
+</li>
+</ul>
+</li>
+<li>
+<p>A role is a promise, if you add the role tag to something like <code>role=&quot;button&quot;</code> on a <code>div</code>, then that element better work completely like a button; keyboard navigation and all</p>
+<ul>
+<li>Assigning a <code>role</code> is a red herring imo, if you wanted the component to work a certain way then you should use the correct element type.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Don't override browser defaults unless you are aware of what you need to support, and that you will support it. Try and understand what the browsers responsibility is and what responsibility is, for example scrollbars.</p>
+</li>
+</ul>
+<h3 id="common-suggestions">Common suggestions</h3>
+<ul>
+<li>
+<p>Perceivable</p>
+<ul>
+<li>
+<p>Text alternatives for non-text content</p>
+</li>
+<li>
+<p>Captions and other alternatives for multimedia</p>
+</li>
+<li>
+<p>Content can be presented in different ways (default visual format, enlarged visual format, audio format, different colour combinations, etc.)</p>
+</li>
+<li>
+<p>Content is easier to see and hear</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Operable</p>
+<ul>
+<li>
+<p>Functionality is available from a keyboard</p>
+</li>
+<li>
+<p>Users have enough time to read and use the content</p>
+</li>
+<li>
+<p>Content does not cause seizures and physical reactions</p>
+</li>
+<li>
+<p>Users can easily navigate, find content, and determine where they are</p>
+</li>
+<li>
+<p>Users can use different input modalities beyond keyboard</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Understandable</p>
+<ul>
+<li>
+<p>Text is readable and understandable</p>
+</li>
+<li>
+<p>Content appears and operates in predictable ways</p>
+</li>
+<li>
+<p>Users are helped to avoid and correct mistakes</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Robust</p>
+<ul>
+<li>Content is compatible with current and future user tools</li>
+</ul>
+</li>
+</ul>
+<h2 id="glossary">Glossary</h2>
+<ul>
+<li>
+<p>A11y - Accessibility</p>
+</li>
+<li>
+<p>W3C - World Wide Web Consortium</p>
+</li>
+<li>
+<p>UN - United Nations</p>
+</li>
+<li>
+<p>CRPD - Contention on the Rights of Persons with Disabilities</p>
+</li>
+<li>
+<p>WAI - Web Accessibility Initiative</p>
+</li>
+<li>
+<p>WCAG - Web Content Accessibility Guidelines</p>
+</li>
+<li>
+<p>ISO - International Organization for Standardization</p>
+</li>
+<li>
+<p>APG - Authoring Practices Guide</p>
+</li>
+<li>
+<p>ARIA - Accessible Rich Internet Applications</p>
+</li>
+<li>
+<p>SSR - Server-Side Rendering</p>
+</li>
+</ul>
+<h2 id="bibliography">Bibliography</h2>
+<ul>
+<li>
+<p><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">Introduction to Web Accessibility</a></p>
+</li>
+<li>
+<p><a href="https://www.w3.org/WAI/standards-guidelines/">Standards Guidelines</a></p>
+</li>
+<li>
+<p><a href="https://www.w3.org/TR/WCAG22">WCAG 2.2</a></p>
+</li>
+<li>
+<p><a href="https://www.accessibility.org.au/policy/australian-policy/">Australian Policy</a></p>
+</li>
+<li>
+<p><a href="https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/">APG Read Me</a></p>
+</li>
+<li>
+<p><a href="https://ericwbailey.website/published/dont-use-custom-css-scrollbars/">Don't use custom CSS scrollbars</a></p>
+</li>
+<li>
+<p><a href="https://www.sarasoueidan.com/blog/focus-indicators/">A guide to designing accessible, WCAG-conformant focus indicators</a></p>
+</li>
+<li>
+<p><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">Accessibility Principles</a></p>
+</li>
+<li>
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics">WAI-ARIA basics</a></p>
+</li>
+</ul>
+</div>
+  </div>
+</section>

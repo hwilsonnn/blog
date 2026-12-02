@@ -1,0 +1,19 @@
+<nav><a href="/"><img src="/assets/home.gif" alt="Back to home" width="48" /></a></nav>
+<section class="article" data-title="Scroll Animations — hwilson.dev" data-description="Sharing the differences between &#39;scroll state&#39; and &#39;scroll driven&#39; animations">
+  <div class="page-box">
+    <p class="back-link"><a href="/articles/">&laquo; Back to Articles</a></p>
+    <h1>Scroll Animations</h1>
+    <div class="meta">
+      Posted <time datetime="2025-09-29">29 Sept 2025</time>
+      <span class="tags"><span>tidbit</span><span>css</span></span>
+    </div>
+    
+    <div class="article-body"><p>We wanted to change the height of the CargoWise nav on scroll. Traditionally what people would do is jump straight to javascript to make this happen, but there are actually two main css-only approaches:
+Scroll state - used to trigger specific style changes on scroll at specific trigger points
+Scroll driven - used to trigger much broader animations
+These things sound very similar (and they are), but the main difference is what gets triggered. Scroll state triggers style changes, whereas scroll driven triggers an animation.</p>
+<p>I recommend taking a look at the following demo for a simple implementation and comparison of both approaches: <a href="https://codepen.io/web-dot-dev/pen/emOrBaV">https://codepen.io/web-dot-dev/pen/emOrBaV</a></p>
+<p>We chose to go for the Scroll driven approach because it allows for more granular controls about the transition itself, such as the range at which the transition occurs, rather than hitting a single checkpoint that scroll state seems to only support.</p>
+</div>
+  </div>
+</section>

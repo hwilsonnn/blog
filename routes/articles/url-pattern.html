@@ -1,0 +1,31 @@
+<nav><a href="/"><img src="/assets/home.gif" alt="Back to home" width="48" /></a></nav>
+<section class="article" data-title="URL Pattern API — hwilson.dev" data-description="Baseline URLPattern API tidbit">
+  <div class="page-box">
+    <p class="back-link"><a href="/articles/">&laquo; Back to Articles</a></p>
+    <h1>URL Pattern API</h1>
+    <div class="meta">
+      Posted <time datetime="2025-10-27">27 Oct 2025</time>
+      <span class="tags"><span>tidbit</span><span>javascript</span><span>apis</span></span>
+    </div>
+    
+    <div class="article-body"><p>Just want to share a new browser API that has recently become &quot;Baseline&quot; (available in all browsers). The URL Pattern API can be used to parse urls for parameters and other features related to the url. Previously we would need to use regex which is messy, now we can use a class to handle everything.</p>
+<p>For example, the old approach:</p>
+<pre><code class="language-javascript">const pathRegex = /^\/books\/([a-z]+)\/(\d+)\/?$/;
+const result = pathRegex.exec(&quot;/books/classics/12345&quot;);
+// `result` is an array:
+// [&quot;/books/classics/12345&quot;, &quot;classics&quot;, &quot;12345&quot;]
+const category = result ? result[1] : null;
+const bookId = result ? result[2] : null;
+</code></pre>
+<p>New approach:</p>
+<pre><code class="language-javaScript">// Pattern to match /books/&lt;category&gt;/&lt;id&gt;
+const pattern = new URLPattern({ pathname: &quot;/books/:category/:id&quot; });
+const result = pattern.exec(&quot;/books/classics/12345&quot;);
+// `result.pathname.groups` will return:
+// { category: &quot;classics&quot;, id: &quot;12345&quot; }
+const { category, id: bookId } = result.pathname.groups;
+</code></pre>
+<p>Relevant article: <a href="https://web.dev/blog/baseline-urlpattern">https://web.dev/blog/baseline-urlpattern</a></p>
+</div>
+  </div>
+</section>

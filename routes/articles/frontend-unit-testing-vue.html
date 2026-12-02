@@ -1,0 +1,377 @@
+<nav><a href="/"><img src="/assets/home.gif" alt="Back to home" width="48" /></a></nav>
+<section class="article" data-title="FE Unit Testing (Vue) — hwilson.dev" data-description="So, what do we test?">
+  <div class="page-box">
+    <p class="back-link"><a href="/articles/">&laquo; Back to Articles</a></p>
+    <h1>FE Unit Testing (Vue)</h1>
+    <div class="meta">
+      Posted <time datetime="2025-05-01">1 May 2025</time>
+      <span class="tags"><span>knowledge share</span><span>javascript</span><span>testing</span></span>
+    </div>
+    
+    <div class="article-body"><h1 id="testing-the-fe">Testing the FE</h1>
+<ul>
+<li>Like the BE there are a couple of types of tests that we can perform
+<ul>
+<li>Typically, in the BE you would see unit tests and integration tests</li>
+<li>E2E testing is also another form of testing that is used to test the validity of both the FE and BE of a system</li>
+</ul>
+</li>
+<li>As most people may have experienced at this point, FE testing is a little different, do we really right unit tests for FE code?</li>
+<li>The Vue docs break tests into three sections
+<ul>
+<li>Unit tests</li>
+<li>Component tests</li>
+<li>E2E tests</li>
+</ul>
+</li>
+</ul>
+<h2 id="unit-tests">Unit tests</h2>
+<ul>
+<li>Test the inputs and outputs of
+<ul>
+<li>Functions</li>
+<li>Classes</li>
+<li>Composables</li>
+</ul>
+</li>
+<li>Validating small and discrete pieces of code are working as expected</li>
+<li>Focused on logical correctness</li>
+<li>Can mock a lot of application environment</li>
+<li>This code is framework agnostic, it is just javascript/typescript
+<ul>
+<li>However, Composables are Vue specific and require a little more setup but past that they aren't too different from testing normal functions</li>
+</ul>
+</li>
+</ul>
+<h2 id="component-tests">Component tests</h2>
+<ul>
+<li>What are components
+<ul>
+<li>The building blocks of a FE, in our context it is the <code>.vue</code> files that we work with - each file is a component</li>
+<li>Components contain a lot of functionality, the elements, styles, and scripts</li>
+<li>Components can consume the functions, classes, and composables that we test in unit testing - so component testing is larger than unit testing</li>
+</ul>
+</li>
+<li>Component tests = Testing components, making sure they
+<ul>
+<li>Mount</li>
+<li>Render</li>
+<li>Can be interacted with</li>
+<li>Behaves as expected</li>
+</ul>
+</li>
+</ul>
+<h2 id="end-to-end-tests">End-to-End tests</h2>
+<ul>
+<li>Testing the entire system in a live environment (or local environment)</li>
+</ul>
+<h3 id="other-testing-in-the-fe-aside">Other testing in the FE (aside)</h3>
+<ul>
+<li>Accessibility Testing</li>
+<li>Snapshot Testing
+<ul>
+<li>What the component(s) look like when mounted with styles apply, and whether there are differences between different versions of the component(s)</li>
+</ul>
+</li>
+</ul>
+<h2 id="unit-tests-vs-component-tests">Unit Tests vs Component Tests</h2>
+<ul>
+<li>When we are working on the FE we are mainly working with <code>.vue</code> files</li>
+<li>Unit testing is what we do in the BE, so this isn't anything new and we all know how to test functions - same concept, different language</li>
+<li>So, we actually want to learn about Component Testing</li>
+</ul>
+<h1 id="diving-into-component-testing-a-bit-more">Diving into Component Testing a bit more</h1>
+<ul>
+<li>Component testing validates everything about the component
+<ul>
+<li>Interfaces (props, events, slots)</li>
+<li>Styles + Classes</li>
+<li>Hooks</li>
+<li>etc.</li>
+</ul>
+</li>
+<li>Consider it a little like Integration testing, we want to test the component as if we were a user of the system, and we want to test how our component integrates with other components
+<ul>
+<li>Though the level of integration varies depending on how you setup your test: how much mocking do you do?</li>
+<li>Remember, testing is about validating behaviour, not implementation</li>
+</ul>
+</li>
+<li>The purpose of a component is to manipulate the DOM, this is the main thing we want to validate (our output)</li>
+</ul>
+<h1 id="basic-test-structure">Basic test structure</h1>
+<p>For a component, let's say <code>Modal.vue</code>, you will also have a respective test file for that component: <code>Modal.spec.ts</code> or <code>Modal.test.ts</code> (<code>[Vue FileName].[spec|test].ts</code>). <code>.spec</code> vs <code>.test</code> is semantics which I won't dive into, the main thing you remember is just to align your test files with the codebase's conventions.</p>
+<p>Within a test file there are two hooks used to structure the file: <code>describe</code> and <code>test</code>/<code>it</code>. <code>describe</code> tells us what component is being tested, or what area/group of behaviour within the component that is being tested. <code>test</code>/<code>it</code> contains the individual test case that we are validating. <code>test</code> and <code>it</code> are the same, like <code>.spec</code> and <code>.test</code> it is mainly a semantic difference and will depend on the codebase - align with the team's convention. These hooks come from the <code>vitest</code> library which is our test runner, but they are effectively the standard in FE testing, so you'll see them in other libraries and even with E2E testing.</p>
+<p>The structure of the test file may look something like the following:</p>
+<pre><code class="language-typescript">// Imports
+
+// The root &quot;describe&quot; should have the component's name that you are testing
+describe(&quot;Modal&quot;, () =&gt; {
+    /**
+    * An individual test cases, start simple w/o interactions
+    *
+    * When using `it` instead of `test` the goal is to make the name be read as one thing: &quot;it renders Modal in default state as expected&quot;
+    */
+    it(&quot;renders Modal in default state as expected&quot;, () =&gt; {
+        // Some test implementation
+    })
+
+    // You can also group similar test cases together in another describe block
+    describe(&quot;on confirm&quot;, () =&gt; {
+        it(&quot;emits event&quot;, () =&gt; { ... })
+
+        it(&quot;closes modal&quot;, () =&gt; { ... })
+    })
+
+    // etc.
+})
+</code></pre>
+<h2 id="test-setup">Test setup</h2>
+<p>In our codebase we are using the <code>vue/test-utils</code> library, which supports with our interaction with the component, so the syntax discussed here will be in that format.</p>
+<p>When creating a new test case there may be a couple of things you need to worry about:</p>
+<ul>
+<li>Mounting the component</li>
+<li>Mocking libraries or API requests</li>
+<li>Other setup/cleanup</li>
+</ul>
+<h2 id="mounting">Mounting</h2>
+<p>Mounting is just a process of rendering the Vue component within a contained test environment. There are two methods of mounting:</p>
+<ul>
+<li><code>mount</code>
+<ul>
+<li>This is the approach you will see and use the most, it will render everything defined in your components as well as every child component defined within your component too.</li>
+</ul>
+</li>
+<li><code>shallowMount</code>
+<ul>
+<li>This method is used when you just want to mount your component, any child component will be stubbed/mocked. This is useful when you want to validate behaviour in a component with a very large number of child elements, such as in <code>App.vue</code>. This makes testing easier as you are less concerned about side-effects, but it provides a less accurate representation of your component's behaviour and so it should typically be avoided.</li>
+</ul>
+</li>
+</ul>
+<p>Both methods return a &quot;wrapper&quot; of our vue component with a bunch of useful apis for us to interact with and validate out component. Both approaches also allow you to configure the components environment a little, including providing <code>props</code>, <code>stubs</code>, <code>slots</code>, and a couple of other configurations.</p>
+<p>You mount the component via the following:</p>
+<pre><code class="language-typescript">/**
+ * Where:
+ *   `mount` is imported from the `vue/test-utils` library
+ *   `Modal` is our imported `Modal.vue` component
+ *   The second parameter in `mount` is all of the configurations for the mount
+ *   `wrapper` as the constant name is a common convention, you typically won't use anything else unless you are finding an element that exists in the wrapper
+ */
+const wrapper = mount(Modal, {
+  props: { header: &quot;My modal header&quot; },
+  slots: { default: &quot;Modal content&quot; },
+})
+</code></pre>
+<p>You will want to mount your component within an <code>it</code> test case as each test case may require different setup, and you probably don't want your component to exist between test cases. (This will also mean you won't need to <code>wrapper.unmount()</code> your component, as the garbage collection will be automatic once your wrapper goes out of scope.) Also, don't be afraid to mode this mount all to a generic function (one that calls <code>mount</code> and returns its output) that sits outside all of your tests, there may be some props that exist between test cases that can be simplified.</p>
+<p>So your test case may start to look like</p>
+<pre><code class="language-typescript">it(&quot;renders Modal in default state as expected&quot;, () =&gt; {
+  const wrapper = mount(Modal, {
+    props: { header: &quot;My modal header&quot; },
+    slots: { default: &quot;Modal content&quot; },
+  })
+
+  // Write assertions, etc.
+})
+</code></pre>
+<h2 id="finding-elements">Finding elements</h2>
+<p>Vue Test Utils provides us with a handful of methods when it comes to selecting elements:</p>
+<ul>
+<li><code>.find</code> and <code>.findAll</code>
+<ul>
+<li>We use these to find a single or all elements matching a <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors">CSS Selector</a> (i.e., id = <code>#some-id</code>, element type = <code>div</code>, class = <code>.heading</code>, attributes = <code>[data-testid=&quot;modal_header&quot;]</code>, and so on). This is the same semantics that the <code>document.querySelector</code> method uses in the browser.</li>
+<li>When using <code>.find</code>, it is possible that an element isn't found, so if we expect it to exist then we should need to also assert that it exists before we interact with the returned element</li>
+<li>We typically want to use these methods to find elements that may or may not exist, and assert depending on our expectations - or in the case of <code>findAll</code>, find multiple elements with one query</li>
+</ul>
+</li>
+<li><code>.get</code>
+<ul>
+<li>We query elements the same way that we do with <code>.find</code> and <code>.findAll</code></li>
+<li>However, if an element does not exist then an error will be thrown, and the test will fail</li>
+<li>We should use this almost all of the time, unless we just want to assert that specific elements exist in basic test cases, or if we want to assert that elements <strong>don't</strong> exist</li>
+</ul>
+</li>
+<li><code>.findComponent</code>, <code>.findAllComponents</code>, and <code>.getComponent</code>
+<ul>
+<li>Pretty much what is said on the box, does what the previous methods do but instead of passing as CSS Selector string as the query parameter, you provide Vue component</li>
+<li>This is useful for simple validations, but our end user isn't aware of the components, so it doesn't reflect what the user would directly interact with (i.e., over buttons, inputs, and other html elements) and so we should avoid using this approach</li>
+</ul>
+</li>
+</ul>
+<p>These methods are called from our defined wrapper, i.e., <code>wrapper.find('[data-testid=&quot;modal_header&quot;]')</code>. Using <code>.find</code> and <code>.get</code> returns an element wrapper too (assuming <code>.find</code> returns a valid element), so you are able to redeclare and use other wrappers like you would with the root wrapper. For example, in your test you may do the following:</p>
+<pre><code class="language-typescript">describe(&quot;on confirm&quot;, () =&gt; {
+  it(&quot;emits event&quot;, () =&gt; {
+    const wrapper = mount(Modal, {
+      props: { header: &quot;My modal header&quot; },
+      slots: { default: &quot;Modal content&quot; },
+    })
+
+    const confirmButton = wrapper.get(
+      'button[data-testid=&quot;modal_confirm_button&quot;]',
+    )
+    expect(confirmButton.text()).toBe(&quot;Confirm&quot;)
+
+    // Trigger the button, etc.
+  })
+})
+</code></pre>
+<p>For the sake of discussion, if we wanted to use <code>.find</code> instead, the test case would look need to look like the following:</p>
+<pre><code class="language-typescript">describe(&quot;on confirm&quot;, () =&gt; {
+  it(&quot;emits event&quot;, () =&gt; {
+    const wrapper = mount(Modal, {
+      props: { header: &quot;My modal header&quot; },
+      slots: { default: &quot;Modal content&quot; },
+    })
+
+    const confirmButton = wrapper.find(
+      'button[data-testid=&quot;modal_confirm_button&quot;]',
+    )
+    // We need to assert `.find` returns a valid element before we can interact with the element
+    expect(confirmButton.exists()).toBe(true)
+    expect(confirmButton.text()).toBe(&quot;Confirm&quot;)
+
+    // Trigger the button, etc.
+  })
+})
+</code></pre>
+<p>As such you should typically favour using <code>.get</code> to improve predictability and reduce the number of unnecessary lines (unless you explicitly want to validate that an element does or does not exist).</p>
+<h2 id="data-testid">data-testid</h2>
+<blockquote>
+<p><code>data-*</code> attributes are used to attach information to an element without it affecting how that element funcitons.</p>
+</blockquote>
+<p>I have mentioned <code>data-testid</code> a couple of times here, and it is a strongly recommended convention to use this as the element identifier, rather than using ids, classes, or anything else. There are many reasons for this:</p>
+<ul>
+<li><code>class</code>, <code>id</code>, and other attributes are very closely tied to the implementation of the element
+<ul>
+<li>Classes can be used multiple times within the same element making it not specific enough</li>
+<li>Ids are very specific to the element, and may change as the element's purpose changes</li>
+<li>Attributes such as these may be dynamically generated or applied, making it less predictable about how to best query for an element</li>
+</ul>
+</li>
+<li>Because <code>data-testid</code> values have no implications on anything other than tests, we can make them verbose which helps with readability of our test cases</li>
+<li>With a UI full of <code>data-testid</code> attributes, our ability to create E2E tests is greatly improved as we would have a reference in our UI for almost every meaningful element. These attributes are consistent, predictable, and generally unaffected by non-impactful code changes.</li>
+</ul>
+<p>That being said, adding the element type isn't a bad idea if the element type is meaningful, for example if we expect to get a <code>button</code> or <code>input</code>, if these element types were to change our test would usually break anyway. For layout elements, <code>div</code>, <code>span</code>, <code>section</code>, etc, favour using the <code>data-testid</code> as the test shouldn't be concerned semantic structure.</p>
+<blockquote>
+<p><a href="https://testing-library.com/docs/queries/about#priority">Ideally</a> you should be querying elements using their accessible properties, i.e., finding a button based on its role or element type and finding it by the button's name. Or finding an input field by it's <code>label</code>. Querying for elements using this approach is <strong>more</strong> favourable than using <code>data-testid</code> attributes because we are also validating our accessibility a little. This is what another popular testing library <a href="https://testing-library.com/docs/vue-testing-library/intro/">Vue Testing Library</a> does, it supports for query elements based on its role as well as other ease of life queries. As vue test utils doesn't support this, our intentions should be to keep our approach to querying aligned across the codebase.</p>
+</blockquote>
+<p>The naming conventions of <code>data-testid</code> is very team dependant, component dependant, and judgement dependant. There is no catch all case for how <code>data-testid</code> names should be, and where they should be attached to. However, I suggest the below:</p>
+<h4 id="adding-the-component-name">Adding the component name</h4>
+<blockquote>
+<p>Importance: High</p>
+</blockquote>
+<p>Put the component's name in the data-testid to support with locating, this is useful if your component is ever a child of another component and is valuable when the project is built and served, it greatly supports with E2E testing. In the case of our modal component all of our data-testids should be prefixed with <code>modal_</code>.</p>
+<h4 id="snake-case">Snake Case</h4>
+<blockquote>
+<p>Importance: Medium</p>
+</blockquote>
+<p>This is a team-based convention, but the suggestion for using snake case is that it can denote hierarchy and the use case of <code>data-testid</code> is a little different to class names or ids, which we usually use kebab case with (though this is also team dependant). This suggestion is mainly to support with hierarchy, as you may want to reference layout sections within your data-testid to make it clearer about the position and use case of a selector. For example, within a modal (<code>data-testid=&quot;modal&quot;</code>) you may have a header section (<code>data-testid=&quot;modal_header&quot;</code>) containing a close button (<code>data-testid=&quot;modal_header_close_button&quot;</code>) and a title (<code>data-testid=&quot;modal_heading&quot;</code>). Our title doesn't need the <code>header_</code> prefix as there should only be one heading for a modal (though it can be included for consistency), whereas the close button needs it because there may be a close button in the modal's footer.</p>
+<h4 id="dynamic-data-testids">Dynamic data-testids</h4>
+<blockquote>
+<p>Importance: Low</p>
+</blockquote>
+<p>It is possible and reasonable to make a portion of the <code>data-testid</code> value dynamically generated, though you ideally want to adhere to the above conventions too. This suggestion is usually beneficial when you have a lot of very granular and reAusable components (buttons, inputs) which can be hard to find the difference between if they have generic data-testid values. As such you may want to do something like <code>data-testid=&quot;button_${buttonId}&quot;</code>, or use the label, or use some other data. This is fine, but it hampers the benefit that using <code>data-testid</code> provides: predictable identifiers that aren't too closely coupled with the element.</p>
+<p>Another way that this approach could be implemented is via passing in a <code>data-testid</code> property to the component. For example, if we had a button component, and that button is used by the modal component, then we may want to provide the relevant modal prefix to the child component. Something like:</p>
+<pre><code class="language-html">&lt;CustomButton data-testid=&quot;modal_footer_confirm&quot;&gt;Confirm&lt;/CustomButton&gt;
+</code></pre>
+<p>Where the <code>Button</code> component then consumes this to generate the following identifier: <code>data-testid=&quot;${dataTestId}_custom_button&quot;</code>. This approach can be particularly valuable when scaling for E2E testing, it allows for selecting the elements directly i.e., <code>modal_footer_confirm_custom_button</code> rather than finding <code>data-testid=&quot;modal_footer&quot;</code> and then <code>data-testid=&quot;custom_button&quot;</code>.</p>
+<h3 id="putting-it-all-together">Putting it all together</h3>
+<p>Based on the above information about how to use <code>data-testid</code>, we may end up with a component that looks like the following:</p>
+<pre><code class="language-html">&lt;dialog data-testid=&quot;modal&quot;&gt;
+  &lt;div&gt;
+    &lt;div data-testid=&quot;modal_header&quot;&gt;
+      &lt;h2 data-testid=&quot;modal_heading&quot;&gt;Modal Header&lt;/h2&gt;
+      &lt;button data-testid=&quot;modal_header_close_button&quot;&gt;x&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div data-testid=&quot;modal_content&quot;&gt;
+      Some modal content
+      &lt;slot /&gt;
+    &lt;/div&gt;
+
+    &lt;div data-testid=&quot;modal_footer&quot;&gt;
+      &lt;button data-testid=&quot;modal_footer_confirm_button&quot;&gt;Confirm&lt;/button&gt;
+      &lt;button data-testid=&quot;modal_footer_close_button&quot;&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+</code></pre>
+<p>For simplicity's sake I have not included the dynamic <code>data-testid</code> approach.</p>
+<h1 id="so-what-do-we-test">So, What do we Test?</h1>
+<p>When writing tests, we want to validate the behaviour rather than the implementation of our component. Whilst this is can be less obvious than a method which may have a handful of inputs and an output or two, our component still has inputs and outputs that we need to validate.</p>
+<p>Inputs may come in the form of:</p>
+<ul>
+<li>User interactions - Clicking, typing, hovering, etc. Just anything the user may do
+<ul>
+<li>You do this by interacting with <code>wrapper.trigger()</code>, where the <code>.trigger()</code> method takes a DOM event as its parameter, i.e., <code>click</code>, <code>submit</code>, <code>keyup</code>, etc.</li>
+<li><code>wrapper.setValue()</code> can is used if you want to set the value of an input field, whether the parameter of <code>setValue</code> is the value you want to set on the field. Note that <code>wrapper</code> in this case must be an <code>input</code> HTML element.</li>
+<li>A pretty common gotcha I see is that people don't realise that <code>trigger</code> and <code>setValue</code> are asynchronous functions, so you will need to <code>await</code> them before continuing on with the test case.</li>
+</ul>
+</li>
+<li>Props - Our components parameters and <em>includes</em> slots</li>
+<li>Data sources - API calls, data stores, browser storage</li>
+</ul>
+<p>And outputs may come in the form of:</p>
+<ul>
+<li>DOM updates - Observable elements changing (creating, updating, deleting)</li>
+<li>Events - Usually emits, but can be other browser events too</li>
+<li>Side effects - API calls, store updates, browser storage</li>
+</ul>
+<p>We do not want to be testing the internal functionality of the component, usually in the form of its methods. Accessing, triggering, and validating methods and values via <code>wrapper.vm.someMethod</code> or <code>wrapper.vm.someRef</code> is a very big red flag that you are not testing correctly, you are testing the component's implementation. If you <em>need</em> to validate this way, then you should break up the component; create smaller components, move properties and/or functions to separate files, composables, stores, or utility functions. (<code>wrapper.vm.$nextTick()</code> is ok though, as we may need to wait for a Vue process to complete before we can interact with or validate the component, though we should ideally use an asynchronous assertion as it makes the test more predictable).</p>
+<h2 id="validations">Validations</h2>
+<p>There is only one way to validate with Vitest, and that is with the <code>expect</code> function which we have seen a bit already. Typically, you will just use <code>expect</code> with the validation <code>.toBe</code> (which we prefer over <code>.toEqual</code> as the validations are a bit looser - <code>.toEqual</code> validates that the reference is the same), and <code>.toContain</code>. There are of course more many <a href="https://vitest.dev/api/expect.html">more validations available</a> with Vitest, but you will mainly be using the two aforementioned validations because you mainly just want to assert that something is true or is equal to something else. Such a use case may be:</p>
+<pre><code class="language-typescript">expect(wrapper.get('[data-testid=&quot;modal_heading&quot;]').text()).toBe(
+  &quot;My Modal Header&quot;,
+)
+</code></pre>
+<h2 id="coverage">Coverage</h2>
+<p>Don't strive for 100% test coverage, it sounds good on paper, but it really hampers because you get focused on implementation details rather than the behaviour of the component. Just because some test coverage is missing also doesn't mean that the code needs to be tested, it may be the case that the code shouldn't need to be tested at all because it is obvious and simple.</p>
+<h1 id="dos-and-dont-in-testing">Do's and Don't in testing</h1>
+<h2 id="accessing-elements">Accessing elements</h2>
+<ul>
+<li>How to access elements?
+<ul>
+<li>Why use <code>data-testid</code> over other things (ids, classes, etc)?</li>
+</ul>
+</li>
+</ul>
+<h2 id="validating-the-components-functionality">Validating the component's functionality</h2>
+<ul>
+<li>Don't test the component's private methods
+<ul>
+<li>I.e., <code>wrapper.vm.[...]</code></li>
+</ul>
+</li>
+</ul>
+<h1 id="things-i-didnt-have-time-to-document-and-discuss">Things I didn't have time to Document and Discuss</h1>
+<ul>
+<li>TDD with component testing</li>
+<li>Arrange, Act, Assert in component testing</li>
+<li>Parameterised tests</li>
+<li>More in-depth look into coverage</li>
+<li>An actual style guide</li>
+<li>How to best mock/spy?
+<ul>
+<li>And what the difference is between the two!</li>
+</ul>
+</li>
+<li>How do/should we validate the application of styles?
+<ul>
+<li>You can't really validate styles, because they aren't completely supported (or supported at all) by the DOM libraries used in testing (libraries that are used to mount the components)</li>
+<li>Validate classes</li>
+<li>If you did want to validate that styles are correct you would need to use Snapshot testing or E2E testing</li>
+</ul>
+</li>
+<li>pinia</li>
+<li>directives vs stubs vs mocks vs spy</li>
+<li>If statements in tests</li>
+</ul>
+<h1 id="bibliography">Bibliography</h1>
+<ul>
+<li><a href="https://vuejs.org/guide/scaling-up/testing">Testing</a></li>
+<li><a href="https://test-utils.vuejs.org/">Vue Test Utils</a></li>
+<li><a href="https://testing-library.com/docs/queries/about#priority">Testing Library</a></li>
+<li><a href="https://kentcdodds.com/blog/common-mistakes-with-react-testing-library">Common Mistakes with React Testing Library</a></li>
+<li><a href="https://www.devever.net/~hl/codingstylepsych">Psychological effects of coding style</a></li>
+</ul>
+</div>
+  </div>
+</section>
