@@ -10,6 +10,19 @@ const routeMap = {
 }
 const inApp = (path) => !BASE_PATH || path === BASE_PATH || path.startsWith(BASE_PATH + "/")
 const normalizePath = (path) => path.slice(BASE_PATH.length).replace(/\/+$/, "") || "/"
+
+function resolveRelativeUrls(root) {
+  for (const element of root.querySelectorAll("[href], [src]")) {
+    for (const attribute of ["href", "src"]) {
+      if (!element.hasAttribute(attribute)) continue
+      const value = element.getAttribute(attribute)
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value) || !value) continue
+      const relative = value.replace(/^\.\//, "")
+      element.setAttribute(attribute, `${BASE_PATH}/${relative}`.replace(/\/+/g, "/"))
+    }
+  }
+}
+
 let requestId = 0
 
 function showNotFound() {
@@ -42,6 +55,7 @@ async function loadRoute() {
     const html = await response.text()
     if (id !== requestId) return
     rootEl.innerHTML = html
+    resolveRelativeUrls(rootEl)
     const page = rootEl.querySelector("[data-title]")
     if (!page) throw new Error("Missing route content")
     document.title = page.dataset.title
