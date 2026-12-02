@@ -12,6 +12,8 @@ export const collections = [
   { directory: "projects", route: "projects", title: "Projects", description: "projects, experiments, and things I've built." },
 ]
 
+export const DEFAULT_BASE_PATH = "/blog"
+
 export function normalizeBase(value) {
   if (value === "" || value === "/") return ""
   if (!/^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\/?$/.test(value)) {
@@ -60,19 +62,21 @@ function markdown(base) {
     tokens[index].attrSet("id", id)
     return renderer.renderToken(tokens, index, options)
   }
-  // Root-relative links/assets in Markdown are relative to this deployment.
+  // Root-relative Markdown links/assets become relative to the deployment root.
   for (const [rule, attribute] of [["link_open", "href"], ["image", "src"]]) {
     const original = md.renderer.rules[rule]
     md.renderer.rules[rule] = (tokens, index, options, env, renderer) => {
       const value = tokens[index].attrGet(attribute)
-      if (value?.startsWith("/") && !value.startsWith("//")) tokens[index].attrSet(attribute, base + value)
+      if (value?.startsWith("/") && !value.startsWith("//")) {
+        tokens[index].attrSet(attribute, value.slice(1))
+      }
       return original ? original(tokens, index, options, env, renderer) : renderer.renderToken(tokens, index, options)
     }
   }
   return md
 }
 
-export async function build({ basePath = "", contentDirectory = resolve(root, "content"), outputDirectory = resolve(root, "dist") } = {}) {
+export async function build({ basePath = DEFAULT_BASE_PATH, contentDirectory = resolve(root, "content"), outputDirectory = resolve(root, "dist") } = {}) {
   const base = normalizeBase(basePath)
   const output = resolve(outputDirectory)
   // Only these disposable build directories can ever be cleaned.
@@ -113,7 +117,7 @@ export async function build({ basePath = "", contentDirectory = resolve(root, "c
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    const { values } = parseArgs({ options: { base: { type: "string", default: "" } } })
+    const { values } = parseArgs({ options: { base: { type: "string", default: DEFAULT_BASE_PATH } } })
     const result = await build({ basePath: values.base })
     console.log(`Built ${result.files.length} HTML files in dist/ for ${result.base || "/"}`)
   } catch (error) {

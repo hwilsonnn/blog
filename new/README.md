@@ -13,17 +13,21 @@ npm ci
 npm run build
 ```
 
-Serve `dist/` with your usual static HTTP server. Opening `index.html` directly
-as a local file will not work because the SPA fetches route fragments over HTTP.
-On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
+By default, `npm run build` produces a build for `https://hwilsonnn.github.io/blog/`.
+The shell sets `<meta name="app-base" content="/blog">`, and the router fetches fragments
+from `/blog/routes/...`.
 
-For deployment below a path, build with that path:
+Opening `index.html` directly as a local file will not work because the SPA fetches
+route fragments over HTTP. On Windows PowerShell, use `npm.cmd` if execution policy
+blocks `npm.ps1`.
+
+For a build served at the domain root, override the base:
 
 ```sh
-npm run build -- --base=/blog
+npm run build -- --base=""
 ```
 
-Serve that build at `/blog/`. Deploy **the contents of `dist/`**, including
+Deploy **the contents of `dist/`**, including
 `404.html` and `.nojekyll`. Source HTML contains build
 placeholders and is not meant to be served directly. The build replaces `dist/`.
 
@@ -72,9 +76,8 @@ syntax highlighter.
 
 Use site-root paths for internal links and images, for example
 `[Another post](/articles/url-pattern)` or `![Description](/assets/example.png)`.
-The build prefixes these with the deployment base path. Ordinary relative URLs
-resolve against the visible SPA route, not the Markdown file. Put images in
-`assets/`, which is copied as-is.
+The build converts these to relative URLs, so the output can be served from the
+deployment root or below a subpath. Put images in `assets/`, which is copied as-is.
 
 ## Layout and routing
 
