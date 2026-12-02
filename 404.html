@@ -16,8 +16,17 @@
       // Static hosts serve this for deep links. Return to the SPA shell,
       // preserving the route, query, and anchor. Never bounce a missing shell.
       const base = "/blog"
-      if (location.pathname !== base + "/" && location.pathname !== base + "/index.html") {
-        location.replace(base + "/?p=" + encodeURIComponent(location.pathname + location.search + location.hash))
+      if (
+        location.pathname !== base + "/" &&
+        location.pathname !== base + "/index.html"
+      ) {
+        location.replace(
+          base +
+            "/?p=" +
+            encodeURIComponent(
+              location.pathname + location.search + location.hash
+            )
+        )
       }
     </script>
   </body>

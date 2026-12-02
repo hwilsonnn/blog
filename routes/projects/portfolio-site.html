@@ -1,32 +1,90 @@
 <nav><a href="./"><img src="./assets/home.gif" alt="Back to home" width="48" /></a></nav>
-<section class="article" data-title="Personal Portfolio &amp; Blog — hwilson.dev" data-description="The site you&#39;re reading right now — built with React, Tailwind CSS, and Vite.">
+<section class="article" data-title="Personal Blog &amp; Portfolio — hwilson.dev" data-description="A static blog and professional portfolio showcasing my tech projects, career, and software development journey.">
   <div class="page-box">
     <p class="back-link"><a href="./projects/">&laquo; Back to Projects</a></p>
-    <h1>Personal Portfolio &amp; Blog</h1>
+    <h1>Personal Blog &amp; Portfolio</h1>
     <div class="meta">
       Posted <time datetime="2024-01-01">1 Jan 2024</time>
-      <span class="tags"><span>react</span><span>tailwind</span><span>vite</span></span>
+      <span class="tags"><span>node.js</span><span>markdown</span><span>static-site</span></span>
     </div>
     <p class="project-links"><a href="https://github.com/hwilsonnn/blog">GitHub</a> · <a href="https://hwilsonnn.github.io/blog">Live demo</a></p>
-    <div class="article-body"><p>This very site! A personal blog and portfolio built with modern web technologies.</p>
+    <div class="article-body"><p>This static site serves as both a technical blog and personal portfolio for sharing software development projects, career highlights, and insights into modern web technologies. Built for deployment to static hosts with minimal runtime overhead.</p>
+<h2 id="purpose">Purpose</h2>
+<ul>
+<li>📚 Showcase technical projects and open-source contributions</li>
+<li>🎓 Document software engineering practices and tooling decisions</li>
+<li>💼 Highlight career progression through WiseTech and Trade Ledger</li>
+<li>📖 Share insights on JavaScript, testing frameworks, and system architecture</li>
+</ul>
+<h2 id="key-components">Key Components</h2>
+<h3 id="blog-section">Blog Section</h3>
+<p>Regular posts covering:</p>
+<ul>
+<li>Browser JavaScript APIs and web performance</li>
+<li>Frontend testing with Vitest, Playwright, and Cypress</li>
+<li>Web accessibility and modern frontend patterns</li>
+<li>System architecture and database design patterns</li>
+<li>JavaScript history and development practices</li>
+</ul>
+<h3 id="projects-showcase">Projects Showcase</h3>
+<ul>
+<li><strong>Markdown Editor</strong>: A lightweight editor for quick note-taking</li>
+<li><strong>UwUify Browser Extension</strong>: A playful Chrome extension for text transformation</li>
+<li><strong>Career Portfolio</strong>: Demonstrating technical leadership and engineering excellence</li>
+</ul>
+<h3 id="technology-highlights">Technology Highlights</h3>
+<p>The blog demonstrates proficiency in:</p>
+<ul>
+<li>JavaScript (ES6+, TypeScript)</li>
+<li>Frontend frameworks (React.js, Vue.js, Next.js)</li>
+<li>Backend technologies (Python, .NET, GraphQL, Node.js)</li>
+<li>Cloud platforms (AWS)</li>
+<li>Testing (Vitest, Jest, Playwright, Cypress)</li>
+<li>Modern tooling (Vite, Storybook, i18n libraries)</li>
+</ul>
 <h2 id="tech-stack">Tech Stack</h2>
+<p>This static site demonstrates proficiency in:</p>
 <ul>
-<li><strong>React</strong> + <strong>Vite</strong> for fast development and builds</li>
-<li><strong>Tailwind CSS</strong> for utility-first styling</li>
-<li><strong>React Router</strong> for client-side navigation</li>
-<li><strong>Framer Motion</strong> for smooth animations</li>
-<li><strong>React Markdown</strong> for rendering blog posts from <code>.md</code> files</li>
+<li><strong>Build System</strong>: Node.js with custom JavaScript-based build</li>
+<li><strong>Content</strong>: Markdown-first (GitHub Flavored Markdown)</li>
+<li><strong>Routing</strong>: Minimal custom router sent to browser (single file, ~4KB)</li>
+<li><strong>Styling</strong>: Shared CSS with utility-first patterns</li>
+<li><strong>Deployment</strong>: Static host compatible (GitHub Pages, Vercel, etc.)</li>
 </ul>
-<h2 id="features">Features</h2>
+<h2 id="build-process">Build Process</h2>
 <ul>
-<li>📝 Markdown-driven blog posts and project pages</li>
-<li>🌙 Dark/Light mode with system preference detection</li>
-<li>🎨 Smooth page transitions and micro-animations</li>
-<li>📱 Fully responsive design</li>
-<li>🚀 Deployed to GitHub Pages</li>
+<li>JavaScript generates HTML fragments at build time</li>
+<li>No React, parser, or framework runtime in the browser</li>
+<li>Content is Markdown-to-HTML conversion during build</li>
+<li>Zero JavaScript frameworks sent to client</li>
 </ul>
-<h2 id="challenges">Challenges</h2>
-<p>The biggest challenge was getting markdown to render nicely with syntax highlighting while keeping the bundle size small. I ended up using <code>react-markdown</code> with <code>remark-gfm</code> for GitHub Flavored Markdown support.</p>
+<p><strong>Node.js Build Steps:</strong></p>
+<ol>
+<li>Validates content front-matter</li>
+<li>Converts Markdown to HTML</li>
+<li>Generates route templates in <code>dist/routes/</code></li>
+<li>Creates <code>404.html</code> for static host redirects</li>
+<li>Outputs minimal JS and CSS</li>
+</ol>
+<p>*This architecture demonstrates how to deliver functional, testable, and maintainable solutions with:</p>
+<ul>
+<li>Clean, maintainable build codebase</li>
+<li>Markdown-first content structure</li>
+<li>Static site compatibility</li>
+<li>Minimal external dependencies in the browser</li>
+<li>Fast page load time</li>
+</ul>
+<h2 id="use-case">Use Case</h2>
+<p>This application illustrates how to maintain and publish content-heavy sites with:</p>
+<ul>
+<li>Clean, maintainable codebase</li>
+<li>Markdown-first content structure</li>
+<li>Static site compatibility</li>
+<li>Minimal external dependencies in the browser</li>
+<li>Fast page load and excellent user experience</li>
+</ul>
+<hr>
+<p><em>This site demonstrates the ability to deliver functional, testable, and maintainable solutions to production. All content is Markdown-driven for version control and portability.</em></p>
 </div>
   </div>
 </section>
