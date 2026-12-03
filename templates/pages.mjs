@@ -20,6 +20,7 @@ export function listing(collection, entries) {
           <a href="./${collection.route}/${entry.slug}">${escapeHtml(entry.title)}</a>
           <div>${escapeHtml(entry.excerpt)}</div>
           ${tags(entry.tags)}
+          <span class="article-posted-date"><time datetime="${entry.date}">${dateFormat.format(new Date(entry.date))}</time></span>
         </div>
       </article>`).join("")}
     </div>

@@ -1,12 +1,10 @@
 ---
-title: "Static SPA"
+title: "Static Single Page Application (SPA)"
 gif: "science.gif"
 date: "2026-12-03"
 tags: ["javascript", "frontend", "opinion"]
-excerpt: "Why would I build a static SPA"
+excerpt: "Why would I build a static Single Page Application (SPA)"
 ---
-
-## Static Single Page Application (SPA)
 
 The site you are reading this on is something I would label a "Static SPA", in that it only supports one route and the perceived routing is all handled by javascript. However, unlike a conventional SPA the contents are all build-generated html documents that get fetched at runtime.
 
