@@ -9,44 +9,35 @@ linkedin: "https://www.linkedin.com/in/harry--wilson/"
 
 # About Me
 
-My goal is to deliver functional, accessible, maintainable, and tested solutions into production using AI, whilst striving to improve technical direction, working practices, and prioritisation. I am always eager to improve my knowledge so I can provide as much value as possible. I take care and pride in my work and hope to inspire others to do the same.
+Hi! I'm a software engineer passionate about building accessible, maintainable solutions with code that works well for both users and developers. I love diving deep into new technologies and finding ways to make everything run smoother, whether that means improving how teams write code or helping others learn along the way.
 
-## Skills
+My approach focuses on writing quality code that's easy to maintain, while keeping the team's technical direction moving forward.
 
-- Ability to lead, organise, align with stakeholders, and deliver complex end to end projects that provide high quality user experiences.
-- Comfortable working in a fast-paced, agile environment, and dealing with ambiguity whilst juggling multiple priorities.
-- Strong ability to investigate, self-learn, and stay up-to-date with latest technologies.
+## What I Do
 
-## Technologies
+- Crafting end-to-end solutions that bring high-quality experiences to users
+- Thriving in fast-paced environments where I juggle multiple priorities
+- Keeping up to date with modern tools and always eager to learn new things
 
-- Javascript, Typescript, HTML, CSS, SCSS, Python, GraphQL, C#, Java, SQL, MongoDB, Powershell
-- React.js, Vue.js, Next.js, .NET, ASP.NET, Umbraco CMS
-- AWS S3, Apollo Client, Tailwind CSS, Styled-Components, Styled System, Bootstrap, React Testing Library, Jest, Vitest, TestCafe, Cypress, Playwright, Lerna, Storybook, i18n libraries, Hangfire, MUI
+## The Stack
 
-## Career History
+Frontend: React, Vue, Next.js, TypeScript, Tailwind
 
-### Software Engineer — WiseTech Global (Sydney, Australia)
+Backend: Python, C#, Java, SQL, MongoDB
 
-_October 2023 — Current_
+Cloud & DevOps: AWS, GraphQL, various testing frameworks & CI/CD tools
 
-- Improved developer experience and velocity by standardising lint/format/test workflows, introducing modern test framework conventions, and simplifying build/local-environment processes.
-- Led large-scale technical debt reduction and legacy decommissioning efforts (incl. removal of obsolete frontend stacks and build processes); reducing operational complexity and long-term maintenance risk.
-- Architected privacy-safe observability by implementing Sentry, with appropriate reusable data-scrubbing utilities and legal-guided consent alignment; enabling PII conscious incident triaging.
-- Initiated platform modernisation in a Vue + .NET monorepo by driving Vue CLI → Vite migration with a custom Razor integration; establishing the FE build standard adopted across subsequent applications.
-- Led high-visibility UI overhauls of WiseTech Academy and CargoWise marketing websites under tight deadlines.
+## Career Journey
 
-### Frontend Engineer — Trade Ledger (Sydney, Australia)
+At **WiseTech Global** in Sydney, I focused on improving developer experience and building scalable, privacy-conscious solutions. There, I reduced long-term maintenance complexity through modernising legacy stacks, improved observability with privacy-first tools, and led several high-visibility product overhauls including the WiseTech Academy platform.
 
-_January 2020 — September 2023 (prev. Software Developer, and Intern)_
-
-- Architected Trade Ledger's next-gen frontend using Next.js with: Typescript, Tailwind CSS, linting, internationalisation, pre-commit hooks, unit tests, Storybooks, Jenkins build pipeline, extensive contribution guides and documentation.
-- Supported FE hiring process by creating FE job descriptions, leading technical interviews for senior roles, and writing onboarding documentation.
-- Led internationalisation of the legacy FE to support multi-language and multi-currency UIs.
-- Developed RBAC and Workflow permission E2E tests; replaced days of manual regression testing with automated and configurable tests which run within an hour.
-- Optimised legacy code by removing a deprecable 20% of the codebase; resulting in faster and simpler Jenkins pipelines, and an improved developer experience.
+Earlier in my career at **Trade Ledger** (Sydney), I built a modern Next.js-based frontend from the ground up, complete with internationalisation support and robust testing infrastructure that replaced manual regression testing with automated solutions. I also helped shape the team's hiring process and onboarding documentation.
 
 ## Education
 
-### Bachelor of Computer Science (w/ Distinction) — University of NSW (Sydney, Australia)
+**Bachelor of Computer Science** (Distinction)
+University of NSW, Sydney
 
-_February 2019 — December 2021_
+_Feb 2019 — Dec 2021_
+
+Always excited to build, create, and continue learning.
