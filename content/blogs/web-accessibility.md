@@ -2,7 +2,7 @@
 title: "Web Accessibility"
 gif: "dunking.gif"
 date: "2025-01-21"
-tags: ["knowledge share", "javascript"]
+tags: ["knowledge share notes", "javascript"]
 excerpt: "What is web accessiblity and how do we build accessibility into what we do"
 ---
 

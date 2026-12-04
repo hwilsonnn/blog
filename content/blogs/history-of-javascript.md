@@ -2,7 +2,7 @@
 title: "History of Javascript"
 gif: "clock.gif"
 date: "2024-11-24"
-tags: ["knowledge share", "javascript"]
+tags: ["knowledge share notes", "javascript"]
 excerpt: "Why talk about history?"
 ---
 

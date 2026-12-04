@@ -110,7 +110,7 @@ export async function build({ basePath = DEFAULT_BASE_PATH, contentDirectory = r
     await mkdir(dirname(destination), { recursive: true })
     await writeFile(destination, html + "\n")
   }
-  for (const filename of ["index.css", "favicon.svg", "router.js", "assets"]) await cp(resolve(root, filename), resolve(output, filename), { recursive: true })
+  for (const filename of ["index.css", "favicon.svg", "router.js", "analytics.js", "assets"]) await cp(resolve(root, filename), resolve(output, filename), { recursive: true })
   await writeFile(resolve(output, ".nojekyll"), "")
   return { base, files: [...files.keys()] }
 }

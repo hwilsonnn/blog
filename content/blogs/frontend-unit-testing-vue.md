@@ -2,7 +2,7 @@
 title: "FE Unit Testing (Vue)"
 gif: "breakdance.gif"
 date: "2025-05-01"
-tags: ["knowledge share", "javascript", "testing"]
+tags: ["knowledge share notes", "javascript", "testing"]
 excerpt: "So, what do we test?"
 ---
 
@@ -136,7 +136,7 @@ You mount the component via the following:
 const wrapper = mount(Modal, {
   props: { header: "My modal header" },
   slots: { default: "Modal content" },
-})
+});
 ```
 
 You will want to mount your component within an `it` test case as each test case may require different setup, and you probably don't want your component to exist between test cases. (This will also mean you won't need to `wrapper.unmount()` your component, as the garbage collection will be automatic once your wrapper goes out of scope.) Also, don't be afraid to mode this mount all to a generic function (one that calls `mount` and returns its output) that sits outside all of your tests, there may be some props that exist between test cases that can be simplified.
@@ -148,10 +148,10 @@ it("renders Modal in default state as expected", () => {
   const wrapper = mount(Modal, {
     props: { header: "My modal header" },
     slots: { default: "Modal content" },
-  })
+  });
 
   // Write assertions, etc.
-})
+});
 ```
 
 ## Finding elements
@@ -178,16 +178,16 @@ describe("on confirm", () => {
     const wrapper = mount(Modal, {
       props: { header: "My modal header" },
       slots: { default: "Modal content" },
-    })
+    });
 
     const confirmButton = wrapper.get(
       'button[data-testid="modal_confirm_button"]',
-    )
-    expect(confirmButton.text()).toBe("Confirm")
+    );
+    expect(confirmButton.text()).toBe("Confirm");
 
     // Trigger the button, etc.
-  })
-})
+  });
+});
 ```
 
 For the sake of discussion, if we wanted to use `.find` instead, the test case would look need to look like the following:
@@ -198,18 +198,18 @@ describe("on confirm", () => {
     const wrapper = mount(Modal, {
       props: { header: "My modal header" },
       slots: { default: "Modal content" },
-    })
+    });
 
     const confirmButton = wrapper.find(
       'button[data-testid="modal_confirm_button"]',
-    )
+    );
     // We need to assert `.find` returns a valid element before we can interact with the element
-    expect(confirmButton.exists()).toBe(true)
-    expect(confirmButton.text()).toBe("Confirm")
+    expect(confirmButton.exists()).toBe(true);
+    expect(confirmButton.text()).toBe("Confirm");
 
     // Trigger the button, etc.
-  })
-})
+  });
+});
 ```
 
 As such you should typically favour using `.get` to improve predictability and reduce the number of unnecessary lines (unless you explicitly want to validate that an element does or does not exist).
@@ -314,7 +314,7 @@ There is only one way to validate with Vitest, and that is with the `expect` fun
 ```typescript
 expect(wrapper.get('[data-testid="modal_heading"]').text()).toBe(
   "My Modal Header",
-)
+);
 ```
 
 ## Coverage
