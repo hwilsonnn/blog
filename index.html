@@ -8,6 +8,16 @@
       name="description"
       content="hwilson.dev — Full Stack Developer blog and portfolio"
     />
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' https://*.posthog.com 'sha256-IbQCMmbzgOkdLzdgJ0kIAYlwNWnldIJUi7TdfZpOL4w=';
+      connect-src 'self' https://*.posthog.com;
+      worker-src 'self' blob: data:;
+      img-src 'self' https://*.posthog.com;
+      style-src 'self' https://*.posthog.com;
+      font-src https://*.posthog.com;
+      media-src https://*.posthog.com;
+    ">
     <title>hwilson.dev</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./index.css" />
