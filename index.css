@@ -228,6 +228,7 @@ nav img {
 .cards article > div { min-width: 0; overflow-wrap: anywhere; }
 .cards article img { object-fit: contain; max-width: 100px; align-self: center; }
 .cards article a { font-size: 1.2rem; font-weight: bold; }
+.cards article .article-posted-date { font-size: 0.875rem; color: #c0c0c0 }
 .footnote { font-size: 0.75rem; color: #707070; text-align: center; margin-top: 16px; }
 .listing-description, .profile, .project-links { text-align: center; }
 .project-links { margin: 1rem 0; }

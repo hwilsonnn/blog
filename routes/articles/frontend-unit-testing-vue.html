@@ -5,7 +5,7 @@
     <h1>FE Unit Testing (Vue)</h1>
     <div class="meta">
       Posted <time datetime="2025-05-01">1 May 2025</time>
-      <span class="tags"><span>knowledge share</span><span>javascript</span><span>testing</span></span>
+      <span class="tags"><span>knowledge share notes</span><span>javascript</span><span>testing</span></span>
     </div>
     
     <div class="article-body"><h1 id="testing-the-fe">Testing the FE</h1>
@@ -159,7 +159,7 @@ describe(&quot;Modal&quot;, () =&gt; {
 const wrapper = mount(Modal, {
   props: { header: &quot;My modal header&quot; },
   slots: { default: &quot;Modal content&quot; },
-})
+});
 </code></pre>
 <p>You will want to mount your component within an <code>it</code> test case as each test case may require different setup, and you probably don't want your component to exist between test cases. (This will also mean you won't need to <code>wrapper.unmount()</code> your component, as the garbage collection will be automatic once your wrapper goes out of scope.) Also, don't be afraid to mode this mount all to a generic function (one that calls <code>mount</code> and returns its output) that sits outside all of your tests, there may be some props that exist between test cases that can be simplified.</p>
 <p>So your test case may start to look like</p>
@@ -167,10 +167,10 @@ const wrapper = mount(Modal, {
   const wrapper = mount(Modal, {
     props: { header: &quot;My modal header&quot; },
     slots: { default: &quot;Modal content&quot; },
-  })
+  });
 
   // Write assertions, etc.
-})
+});
 </code></pre>
 <h2 id="finding-elements">Finding elements</h2>
 <p>Vue Test Utils provides us with a handful of methods when it comes to selecting elements:</p>
@@ -202,16 +202,16 @@ const wrapper = mount(Modal, {
     const wrapper = mount(Modal, {
       props: { header: &quot;My modal header&quot; },
       slots: { default: &quot;Modal content&quot; },
-    })
+    });
 
     const confirmButton = wrapper.get(
       'button[data-testid=&quot;modal_confirm_button&quot;]',
-    )
-    expect(confirmButton.text()).toBe(&quot;Confirm&quot;)
+    );
+    expect(confirmButton.text()).toBe(&quot;Confirm&quot;);
 
     // Trigger the button, etc.
-  })
-})
+  });
+});
 </code></pre>
 <p>For the sake of discussion, if we wanted to use <code>.find</code> instead, the test case would look need to look like the following:</p>
 <pre><code class="language-typescript">describe(&quot;on confirm&quot;, () =&gt; {
@@ -219,18 +219,18 @@ const wrapper = mount(Modal, {
     const wrapper = mount(Modal, {
       props: { header: &quot;My modal header&quot; },
       slots: { default: &quot;Modal content&quot; },
-    })
+    });
 
     const confirmButton = wrapper.find(
       'button[data-testid=&quot;modal_confirm_button&quot;]',
-    )
+    );
     // We need to assert `.find` returns a valid element before we can interact with the element
-    expect(confirmButton.exists()).toBe(true)
-    expect(confirmButton.text()).toBe(&quot;Confirm&quot;)
+    expect(confirmButton.exists()).toBe(true);
+    expect(confirmButton.text()).toBe(&quot;Confirm&quot;);
 
     // Trigger the button, etc.
-  })
-})
+  });
+});
 </code></pre>
 <p>As such you should typically favour using <code>.get</code> to improve predictability and reduce the number of unnecessary lines (unless you explicitly want to validate that an element does or does not exist).</p>
 <h2 id="data-testid">data-testid</h2>
@@ -320,7 +320,7 @@ const wrapper = mount(Modal, {
 <p>There is only one way to validate with Vitest, and that is with the <code>expect</code> function which we have seen a bit already. Typically, you will just use <code>expect</code> with the validation <code>.toBe</code> (which we prefer over <code>.toEqual</code> as the validations are a bit looser - <code>.toEqual</code> validates that the reference is the same), and <code>.toContain</code>. There are of course more many <a href="https://vitest.dev/api/expect.html">more validations available</a> with Vitest, but you will mainly be using the two aforementioned validations because you mainly just want to assert that something is true or is equal to something else. Such a use case may be:</p>
 <pre><code class="language-typescript">expect(wrapper.get('[data-testid=&quot;modal_heading&quot;]').text()).toBe(
   &quot;My Modal Header&quot;,
-)
+);
 </code></pre>
 <h2 id="coverage">Coverage</h2>
 <p>Don't strive for 100% test coverage, it sounds good on paper, but it really hampers because you get focused on implementation details rather than the behaviour of the component. Just because some test coverage is missing also doesn't mean that the code needs to be tested, it may be the case that the code shouldn't need to be tested at all because it is obvious and simple.</p>

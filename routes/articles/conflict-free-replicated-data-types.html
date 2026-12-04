@@ -5,7 +5,7 @@
     <h1>Conflict Free Replicated Data Types (CRDTs)</h1>
     <div class="meta">
       Posted <time datetime="2025-08-25">25 Aug 2025</time>
-      <span class="tags"><span>knowledge share</span></span>
+      <span class="tags"><span>knowledge share notes</span></span>
     </div>
     
     <div class="article-body"><h1 id="contextualise">Contextualise</h1>
@@ -162,9 +162,9 @@
 <li>For a simple and practical example of CmRDT consider the following counter interface:</li>
 </ul>
 <pre><code class="language-typescript">interface Counter {
-  value: number
-  increment: () =&gt; void
-  decrement: () =&gt; void
+  value: number;
+  increment: () =&gt; void;
+  decrement: () =&gt; void;
 }
 </code></pre>
 <ul>
@@ -196,9 +196,9 @@
 </li>
 </ul>
 <pre><code class="language-typescript">interface CRDT&lt;T, S&gt; {
-  value: T
-  state: S
-  merge(state: S): void
+  value: T;
+  state: S;
+  merge(state: S): void;
 }
 </code></pre>
 <ul>
@@ -299,35 +299,35 @@
 </ul>
 <h1 id="example-last-write-wins-code-cvrdt">Example Last Write Wins code (CvRDT)</h1>
 <pre><code class="language-typescript">class LWWRegister&lt;T&gt; {
-  readonly id: string
-  state: [peer: string, timestamp: number, value: T]
+  readonly id: string;
+  state: [peer: string, timestamp: number, value: T];
 
   get value() {
-    return this.state[2]
+    return this.state[2];
   }
 
   constructor(id: string, state: [string, number, T]) {
-    this.id = id
-    this.state = state
+    this.id = id;
+    this.state = state;
   }
 
   set(value: T) {
     // set the peer ID to the local ID, increment the local timestamp by 1 and set the value
-    this.state = [this.id, this.state[1] + 1, value]
+    this.state = [this.id, this.state[1] + 1, value];
   }
 
   merge(state: [peer: string, timestamp: number, value: T]) {
-    const [remotePeer, remoteTimestamp] = state
-    const [localPeer, localTimestamp] = this.state
+    const [remotePeer, remoteTimestamp] = state;
+    const [localPeer, localTimestamp] = this.state;
 
     // if the local timestamp is greater than the remote timestamp, discard the incoming value
-    if (localTimestamp &gt; remoteTimestamp) return
+    if (localTimestamp &gt; remoteTimestamp) return;
 
     // if the timestamps are the same but the local peer ID is greater than the remote peer ID, discard the incoming value
-    if (localTimestamp === remoteTimestamp &amp;&amp; localPeer &gt; remotePeer) return
+    if (localTimestamp === remoteTimestamp &amp;&amp; localPeer &gt; remotePeer) return;
 
     // otherwise, overwrite the local state with the remote state
-    this.state = state
+    this.state = state;
   }
 }
 </code></pre>
