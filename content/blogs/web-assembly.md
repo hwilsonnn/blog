@@ -2,7 +2,7 @@
 title: "WebAssembly"
 gif: "stormCloud.gif"
 date: "2025-02-18"
-tags: ["knowledge share", "javascript", "wasm"]
+tags: ["knowledge share notes", "javascript", "wasm"]
 excerpt: "Why use Web Assembly"
 ---
 
