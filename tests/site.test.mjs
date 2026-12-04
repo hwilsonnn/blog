@@ -4,32 +4,8 @@ import { resolve } from "node:path"
 import { test } from "node:test"
 import { runInNewContext } from "node:vm"
 import { JSDOM, VirtualConsole } from "jsdom"
-import { build, normalizeBase, parseContent, root } from "../scripts/build.mjs"
-
-const output = resolve(root, ".test-output")
-const read = (file) => readFile(resolve(output, file), "utf8")
-const fixture = '---\ntitle: "Example"\ndate: "2026-11-09"\ntags: ["notes"]\nexcerpt: "A summary"\n---\n\n## Content\n\nHello'
-const waitFor = async (predicate) => {
-  for (let attempt = 0; attempt < 200; attempt++) {
-    if (predicate()) return
-    await new Promise((done) => setTimeout(done, 5))
-  }
-  assert.fail("Timed out waiting for route")
-}
-
-test("invalid metadata fails with a useful filename and field", () => {
-  assert.equal(parseContent(fixture, "post.md").title, "Example")
-  for (const [source, message] of [
-    [fixture.replace('title: "Example"', 'title: ""'), /post.md: title/],
-    [fixture.replace("2026-11-09", "2026-02-30"), /post.md: date/],
-    [fixture.replace('["notes"]', '"notes"'), /post.md: tags/],
-    [fixture.replace("excerpt:", 'demo: "javascript:alert(1)"\nexcerpt:'), /post.md: demo/],
-    ...['"../outside.gif"', '"photo.png"', '42', '""'].map((gif) => [fixture.replace("excerpt:", `gif: ${gif}\nexcerpt:`), /post.md: gif/]),
-    ["---js\nthrow new Error('never execute')\n---\nbody", /expected YAML/],
-  ]) assert.throws(() => parseContent(source, "post.md"), message)
-  assert.equal(normalizeBase("/blog/"), "/blog")
-  for (const base of ["blog", "//host", "/../site", '/blog"']) assert.throws(() => normalizeBase(base))
-})
+import { build } from "../scripts/build.mjs"
+import { output, read, root, waitFor } from "./helpers.mjs"
 
 test("build and SPA behavior at both deployment paths", async (t) => {
   t.after(() => rm(output, { recursive: true, force: true }))

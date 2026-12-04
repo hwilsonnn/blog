@@ -1,0 +1,131 @@
+================================================================================
+                    SITE.TEST.MJS TEST SPLITTING PLAN
+                    Revised 4 December 2026
+================================================================================
+
+PROBLEM:
+--------
+  tests/site.test.mjs mixes validation, build output, asset failure handling,
+  and SPA/router behavior in one 194-line file.
+
+GOAL:
+-----
+  Split by test concern while keeping shared utilities small and preserving the
+  existing build isolation and JSDOM cleanup behavior.
+
+================================================================================
+
+RECOMMENDED FILE MAP:
+---------------------
+
+  tests/helpers.mjs
+    └─ root/output paths, fixture, read(), waitFor(), optional cleanup
+
+  tests/validators.test.mjs
+    └─ parseContent and normalizeBase validation only
+
+  tests/build.test.mjs
+    └─ build counts, generated HTML, stale routes, asset failure
+
+  tests/router-spa.test.mjs
+    └─ 404 redirect, JSDOM router, history, links, race handling
+
+  tests/site.test.mjs
+    └─ remove after extraction is complete; do not retain duplicate tests
+
+================================================================================
+
+SHARED HELPERS:
+---------------
+
+  Keep helpers.mjs limited to utilities used by multiple files:
+
+  - root/output resolution
+  - read(file)
+  - fixture
+  - waitFor(predicate)
+
+  waitFor should call assert.fail(...) after exhausting retries.
+  Do not call process.exit(1) from test code.
+
+  Avoid generic assertion helpers such as assertHas(), assertDoesNotHave(),
+  and assertContentCount(). Native assert methods make failures clearer.
+
+================================================================================
+
+VALIDATORS TEST:
+----------------
+
+  - valid fixture parsing
+  - empty title
+  - invalid date
+  - invalid tags
+  - unknown demo field
+  - invalid GIF values
+  - JavaScript/YAML front-matter rejection
+  - valid and invalid normalizeBase values
+
+  This file should not create or clean .test-output.
+
+================================================================================
+
+BUILD TEST:
+-----------
+
+  - build once for "" and once for "/blog"
+  - expected file count
+  - article/project listing counts and chosen GIFs
+  - known rendered HTML patterns
+  - internal-link and placeholder validation
+  - generated JavaScript file names
+  - stale route removal
+  - missing GIF failure without replacing the previous successful build
+
+  node --test normally runs test files in separate processes, so shared
+  .test-output is acceptable. If test execution changes to a shared process,
+  use separate output directories or run test files sequentially.
+
+================================================================================
+
+ROUTER/SPA TEST:
+----------------
+
+  - static-host deep-link redirect
+  - initial WebAssembly route and anchor
+  - article navigation
+  - browser history back/forward
+  - home and projects navigation
+  - browser-native link behavior
+  - stale-response race protection
+  - missing-route 404 behavior
+  - JS DOM error collection
+
+  Keep the existing nested tests for "" and "/blog". Use t.after() to close
+  JSDOM windows and clean build output as appropriate.
+
+================================================================================
+
+IMPLEMENTATION ORDER:
+---------------------
+
+  1. Create helpers.mjs.
+  2. Extract validators.test.mjs and run it independently.
+  3. Extract build/static-output coverage into build.test.mjs.
+  4. Extract JSDOM/router coverage into router-spa.test.mjs.
+  5. Remove site.test.mjs after all coverage is moved.
+  6. Run npm run test after each extraction.
+
+================================================================================
+
+IMPORTANT CORRECTIONS:
+----------------------
+
+  - The original 11,347-line estimate is incorrect; current actual size is
+    about 194 lines. Do not split solely to reach a target line count.
+  - Use assert.throws(() => ..., /pattern/) directly.
+  - Use assert.rejects(promise or async function, expected) correctly.
+  - Do not call process.exit(1) inside a test helper.
+  - Keep imports specific to each test file.
+  - Preserve all existing assertions rather than rewriting test intent.
+
+================================================================================
