@@ -41,8 +41,8 @@ test("build and SPA behavior at both deployment paths", async (t) => {
       assert.equal(result.files.length, blogCount + projectCount + 6)
       const listing = new JSDOM(await read("routes/articles/index.html"))
       assert.equal(listing.window.document.querySelectorAll("article").length, blogCount)
-      assert.match(listing.window.document.querySelector("article a").href, /url-pattern$/)
-      assert.equal(listing.window.document.querySelector("article img").getAttribute("src"), "./assets/skeleton.gif")
+      assert.match(listing.window.document.querySelector("article a").href, /static-spa$/)
+      assert.equal(listing.window.document.querySelector("article img").getAttribute("src"), "./assets/science.gif")
       listing.window.close()
       const projects = new JSDOM(await read("routes/projects/index.html"))
       const editorCard = projects.window.document.querySelector('a[href="./projects/md-editor"]').closest("article")
@@ -73,7 +73,7 @@ test("build and SPA behavior at both deployment paths", async (t) => {
         }
         dom.window.close()
       }
-      assert.deepEqual((await readdir(output)).filter((file) => file.endsWith(".js")), ["router.js", "external.js"])
+      assert.deepEqual((await readdir(output)).filter((file) => file.endsWith(".js")), ["analytics.js", "router.js"])
 
       // Supply built files directly to the router; no test HTTP server is needed.
       const origin = "https://example.test"
@@ -121,7 +121,7 @@ test("build and SPA behavior at both deployment paths", async (t) => {
       }
       assert.ok(click(document.querySelector(".back-link a")))
       await settled("Articles — hwilson.dev")
-      assert.ok(click(document.querySelector("article a")))
+      assert.ok(click(document.querySelector('a[href$="/articles/url-pattern"]')))
       await settled("URL Pattern API — hwilson.dev")
       window.history.back()
       await settled("Articles — hwilson.dev")
@@ -157,7 +157,7 @@ test("build and SPA behavior at both deployment paths", async (t) => {
       link.href = `${base}/about/`
       assert.ok(click(link))
       await settled("About Me — hwilson.dev")
-      assert.match(document.querySelector(".article-body").textContent, /Career History/)
+      assert.match(document.querySelector(".article-body").textContent, /Career Journey/)
 
       // A slow response must not overwrite a newer navigation.
       let release
