@@ -73,7 +73,7 @@ test("build and SPA behavior at both deployment paths", async (t) => {
         }
         dom.window.close()
       }
-      assert.deepEqual((await readdir(output)).filter((file) => file.endsWith(".js")), ["router.js"])
+      assert.deepEqual((await readdir(output)).filter((file) => file.endsWith(".js")), ["router.js", "external.js"])
 
       // Supply built files directly to the router; no test HTTP server is needed.
       const origin = "https://example.test"
