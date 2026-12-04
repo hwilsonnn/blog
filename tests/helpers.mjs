@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFile } from "node:fs/promises"
+import { readFile, rm } from "node:fs/promises"
 import { resolve } from "node:path"
 import { root as projectRoot } from "../scripts/build.mjs"
 
@@ -21,3 +21,5 @@ export const waitFor = async (predicate) => {
   }
   assert.fail("Timed out waiting for route")
 }
+
+export const cleanupOutput = () => rm(output, { recursive: true, force: true })
