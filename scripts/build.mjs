@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 import MarkdownIt from "markdown-it"
+import markdownItFootnote from "markdown-it-footnote"
 import matter from "gray-matter"
 import { about, detail, listing } from "../templates/pages.mjs"
 
@@ -55,6 +56,7 @@ export function parseContent(source, filename, profile = false, article = false)
 
 function markdown(base) {
   const md = new MarkdownIt({ html: true, linkify: true })
+  md.use(markdownItFootnote)
   md.renderer.rules.heading_open = (tokens, index, options, env, renderer) => {
     const text = tokens[index + 1].children.filter((token) => ["text", "code_inline"].includes(token.type)).map((token) => token.content).join("")
     const slug = text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-") || "section"
