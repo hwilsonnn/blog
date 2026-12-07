@@ -10,6 +10,7 @@ title: "${title}"
 gif: "breakdance.gif"
 date: "${new Date().toLocaleDateString('en-CA')}"
 tags: []
+status: "work-in-progress"
 excerpt: ""
 ---
 

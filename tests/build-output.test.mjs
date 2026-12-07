@@ -1,13 +1,24 @@
 import assert from "node:assert/strict"
-import { readdir, stat } from "node:fs/promises"
+import { readdir, stat, readFile } from "node:fs/promises"
 import { resolve } from "node:path"
 import { test } from "node:test"
 import { JSDOM } from "jsdom"
 import { build } from "../scripts/build.mjs"
 import { cleanupOutput, output, read, root } from "./helpers.mjs"
 
-const contentCount = async (directory) =>
-  (await readdir(resolve(root, directory))).filter((file) => file.endsWith(".md")).length
+const contentCount = async (directory) => {
+  const files = (await readdir(resolve(root, directory))).filter((file) => file.endsWith(".md"))
+
+  if (directory === "content/blogs") {
+    const results = await Promise.all(
+      files.map(async (file) =>
+        (await readFile(resolve(root, directory, file), "utf8")).includes('status: "published"')
+    ))
+    return results.filter(Boolean).length
+  }
+
+  return files.length
+}
 
 const blogCount = await contentCount("content/blogs")
 const projectCount = await contentCount("content/projects")
@@ -23,8 +34,8 @@ for (const base of ["", "/blog"]) {
     const listing = new JSDOM(await read("routes/articles/index.html"))
     t.after(() => listing.window.close())
     assert.equal(listing.window.document.querySelectorAll("article").length, blogCount)
-    assert.match(listing.window.document.querySelector("article a").href, /hiding-codebases$/)
-    assert.equal(listing.window.document.querySelector("article img").getAttribute("src"), "./assets/worm.gif")
+    assert.match(listing.window.document.querySelector("article a").href, /static-spa$/)
+    assert.equal(listing.window.document.querySelector("article img").getAttribute("src"), "./assets/science.gif")
 
     const projects = new JSDOM(await read("routes/projects/index.html"))
     t.after(() => projects.window.close())
