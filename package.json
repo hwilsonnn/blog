@@ -7,7 +7,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:local": "node scripts/build.mjs --base=\"\"",
+    "create-article": "node scripts/create.mjs",
     "deploy": "npm run build && npx gh-pages -d dist",
+    "local": "npm run build:local; serve dist",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs"
   },
   "engines": {
@@ -16,6 +18,7 @@
   "devDependencies": {
     "gray-matter": "^4.0.3",
     "jsdom": "^31.0.0",
-    "markdown-it": "^15.0.3"
+    "markdown-it": "^15.0.3",
+    "markdown-it-footnote": "^4.0.0"
   }
 }

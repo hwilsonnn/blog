@@ -64,6 +64,10 @@ use its exact filename, including `.gif`, without a directory or URL. The build
 reports invalid filenames or missing assets. If omitted, cards keep the existing
 alternating `dunking.gif` / `breakdance.gif` default. This requires no runtime JS.
 
+Articles require a `status` front matter field: `published` articles have a
+listing card and a generated page, `hidden` articles have a generated page but
+no listing card, and `work-in-progress` articles are not included in the build.
+
 Project entries also accept `github` and `demo` HTTP(S) URLs. About uses the
 profile metadata already present in `content/about.md`. Required fields, dates,
 filenames, and metadata URLs are validated before replacing the previous build.

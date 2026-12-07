@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 import MarkdownIt from "markdown-it"
+import markdownItFootnote from "markdown-it-footnote"
 import matter from "gray-matter"
 import { about, detail, listing } from "../templates/pages.mjs"
 
@@ -22,7 +23,7 @@ export function normalizeBase(value) {
   return value.replace(/\/$/, "")
 }
 
-export function parseContent(source, filename, profile = false) {
+export function parseContent(source, filename, profile = false, article = false) {
   if (!/^---\r?\n/.test(source)) throw new Error(`${filename}: expected YAML front matter`)
   const { data, content } = matter(source)
   const required = profile ? ["name", "title", "location", "email", "github", "linkedin"] : ["title", "date", "excerpt"]
@@ -30,6 +31,9 @@ export function parseContent(source, filename, profile = false) {
     if (typeof data[key] !== "string" || !data[key].trim()) throw new Error(`${filename}: ${key} must be a non-empty string`)
   }
   if (!profile) {
+    if (article && !["published", "hidden", "work-in-progress"].includes(data.status)) {
+      throw new Error(`${filename}: status must be published, hidden, or work-in-progress`)
+    }
     if (data.gif !== undefined && (typeof data.gif !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.gif$/i.test(data.gif))) {
       throw new Error(`${filename}: gif must be a filename such as breakdance.gif (inside assets/)`)
     }
@@ -52,6 +56,7 @@ export function parseContent(source, filename, profile = false) {
 
 function markdown(base) {
   const md = new MarkdownIt({ html: true, linkify: true })
+  md.use(markdownItFootnote)
   md.renderer.rules.heading_open = (tokens, index, options, env, renderer) => {
     const text = tokens[index + 1].children.filter((token) => ["text", "code_inline"].includes(token.type)).map((token) => token.content).join("")
     const slug = text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-") || "section"
@@ -90,8 +95,10 @@ export async function build({ basePath = DEFAULT_BASE_PATH, contentDirectory = r
     for (const filename of (await readdir(directory)).filter((name) => name.endsWith(".md")).sort()) {
       const slug = filename.slice(0, -3)
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug === "index") throw new Error(`${filename}: use a lowercase kebab-case filename other than index.md`)
-      const entry = parseContent(await readFile(resolve(directory, filename), "utf8"), filename)
+      const isArticle = collection.directory === "blogs"
+      const entry = parseContent(await readFile(resolve(directory, filename), "utf8"), filename, false, isArticle)
       if (entry.gif && !assets.has(entry.gif)) throw new Error(`${filename}: GIF asset not found: assets/${entry.gif}`)
+      if (isArticle && entry.status === "work-in-progress") continue
       entries.push({ ...entry, slug, html: md.render(entry.content) })
     }
     entries.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
