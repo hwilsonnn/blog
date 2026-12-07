@@ -1,5 +1,6 @@
 ---
 title: "Hiding codebases"
+status: "work-in-progress"
 gif: "worm.gif"
 date: "2026-12-05"
 tags: ["opinion", "rant"]

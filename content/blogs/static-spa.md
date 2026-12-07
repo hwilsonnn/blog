@@ -1,5 +1,6 @@
 ---
 title: "Static Single Page Application (SPA)"
+status: "published"
 gif: "science.gif"
 date: "2026-12-03"
 tags: ["javascript", "frontend", "opinion"]

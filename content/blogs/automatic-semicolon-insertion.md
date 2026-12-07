@@ -1,5 +1,6 @@
 ---
 title: "Automatic Semicolon Insertion"
+status: "published"
 gif: "magnifyingGlass.gif"
 date: "2024-09-09"
 tags: ["tidbit", "javscript"]

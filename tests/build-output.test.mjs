@@ -23,8 +23,8 @@ for (const base of ["", "/blog"]) {
     const listing = new JSDOM(await read("routes/articles/index.html"))
     t.after(() => listing.window.close())
     assert.equal(listing.window.document.querySelectorAll("article").length, blogCount)
-    assert.match(listing.window.document.querySelector("article a").href, /static-spa$/)
-    assert.equal(listing.window.document.querySelector("article img").getAttribute("src"), "./assets/science.gif")
+    assert.match(listing.window.document.querySelector("article a").href, /hiding-codebases$/)
+    assert.equal(listing.window.document.querySelector("article img").getAttribute("src"), "./assets/worm.gif")
 
     const projects = new JSDOM(await read("routes/projects/index.html"))
     t.after(() => projects.window.close())

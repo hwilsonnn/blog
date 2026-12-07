@@ -1,5 +1,6 @@
 ---
 title: "Scroll Animations"
+status: "published"
 gif: "toaster.gif"
 date: "2025-09-29"
 tags: ["tidbit", "css"]

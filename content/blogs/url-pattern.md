@@ -1,5 +1,6 @@
 ---
 title: "URL Pattern API"
+status: "published"
 gif: "skeleton.gif"
 date: "2025-10-27"
 tags: ["tidbit", "javascript", "apis"]

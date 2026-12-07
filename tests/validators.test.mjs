@@ -7,12 +7,18 @@ const FIXTURE_PATH = "post.md"
 
 // Valid fixture parsing
 test("parseContent - valid fixture", () => {
-  const { title } = parseContent(fixture, FIXTURE_PATH)
+  const { title } = parseContent(fixture, FIXTURE_PATH, false, true)
   assert.equal(title, "Example")
 })
 
 // Invalid metadata mutations
 test("invalid metadata fails with a useful filename and field", () => {
+  assert.throws(() => parseContent(fixture.replace('status: "published"\n', ""), FIXTURE_PATH, false, true), /post\.md: status/)
+  for (const status of ['"draft"', '"PUBLISHED"', "42"]) {
+    const invalidStatus = fixture.replace('status: "published"', `status: ${status}`)
+    assert.throws(() => parseContent(invalidStatus, FIXTURE_PATH, false, true), /post\.md: status/)
+  }
+
   // Title validation
   const invalidTitle = fixture.replace('title: "Example"', 'title: ""')
   assert.throws(() => parseContent(invalidTitle, FIXTURE_PATH), /post\.md: title/)

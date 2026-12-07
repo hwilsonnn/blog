@@ -1,5 +1,6 @@
 ---
 title: "Web Accessibility"
+status: "published"
 gif: "dunking.gif"
 date: "2025-01-21"
 tags: ["knowledge share notes", "javascript"]

@@ -1,5 +1,6 @@
 ---
 title: "WebAssembly"
+status: "published"
 gif: "stormCloud.gif"
 date: "2025-02-18"
 tags: ["knowledge share notes", "javascript", "wasm"]

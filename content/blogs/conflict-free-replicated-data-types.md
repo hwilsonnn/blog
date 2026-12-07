@@ -1,5 +1,6 @@
 ---
 title: "Conflict Free Replicated Data Types (CRDTs)"
+status: "published"
 gif: "computer.gif"
 date: "2025-08-25"
 tags: ["knowledge share notes"]

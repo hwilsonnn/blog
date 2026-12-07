@@ -1,5 +1,6 @@
 ---
 title: "History of Javascript"
+status: "published"
 gif: "clock.gif"
 date: "2024-11-24"
 tags: ["knowledge share notes", "javascript"]

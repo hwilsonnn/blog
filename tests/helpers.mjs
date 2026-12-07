@@ -11,7 +11,7 @@ export const read = (file, encoding = "utf8") => {
 }
 
 export const fixture =
-  '---\ntitle: "Example"\ndate: "2026-11-09"\ntags: ["notes"]\nexcerpt: "A summary"\n---\n\n## Content\n\nHello'
+  '---\ntitle: "Example"\nstatus: "published"\ndate: "2026-11-09"\ntags: ["notes"]\nexcerpt: "A summary"\n---\n\n## Content\n\nHello'
 
 // Wait for async completion with retry - use assert.fail per guide
 export const waitFor = async (predicate) => {

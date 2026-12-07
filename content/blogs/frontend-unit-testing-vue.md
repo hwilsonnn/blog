@@ -1,5 +1,6 @@
 ---
 title: "FE Unit Testing (Vue)"
+status: "published"
 gif: "breakdance.gif"
 date: "2025-05-01"
 tags: ["knowledge share notes", "javascript", "testing"]

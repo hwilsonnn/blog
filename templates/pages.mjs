@@ -8,12 +8,15 @@ const attributes = (title, description) => `data-title="${escapeHtml(title)} —
 const dateFormat = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 
 export function listing(collection, entries) {
+  const listedEntries = collection.directory === "blogs"
+    ? entries.filter((entry) => entry.status === "published")
+    : entries
   return `${nav()}
 <section class="articles" ${attributes(collection.title, collection.description)}>
   <div class="page-box">
     <h1>${collection.title}</h1>
-    <p class="listing-description">${entries.length} ${collection.description}</p>
-    <div class="cards">${entries.map((entry, index) => `
+    <p class="listing-description">${listedEntries.length} ${collection.description}</p>
+    <div class="cards">${listedEntries.map((entry, index) => `
       <article>
         <img src="./assets/${escapeHtml(entry.gif ?? (index % 2 ? "breakdance.gif" : "dunking.gif"))}" alt="" width="100" loading="lazy" />
         <div>
